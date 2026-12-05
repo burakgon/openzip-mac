@@ -3,339 +3,498 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenZip — the archive manager the Mac was missing</title>
-<meta name="description" content="Open an archive like a folder: look inside, pull a file out, drop a file in, without extracting anything. ZIP, 7z, RAR, TAR and fifty more. Native, free and open source.">
-<meta property="og:title" content="OpenZip — the archive manager the Mac was missing">
-<meta property="og:description" content="Open an archive like a folder and change it in place. ZIP, 7z, RAR, TAR and fifty more formats. Native on Liquid Glass, free and open source.">
+<title>OpenZip. Open it.</title>
+<meta name="description" content="OpenZip opens ZIP, 7z, RAR and fifty more formats on the Mac as if they were folders, and changes them in place. Free and open source. No rent. No tricks.">
+<meta name="theme-color" content="#EEE9DD">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://burakgon.github.io/openzip-mac/">
+<link rel="icon" href="images/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" href="agents.txt" title="The same page, for machines">
+<link rel="preload" href="fonts/NotoSerifDisplay-Black-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenZip">
 <meta property="og:url" content="https://burakgon.github.io/openzip-mac/">
-<meta property="og:image" content="https://burakgon.github.io/openzip-mac/images/hero-dark.png">
+<meta property="og:title" content="OpenZip: Open it.">
+<meta property="og:description" content="A program of 212 MB, made into a ZIP. 7-Zip: 11.9 seconds. OpenZip 1.2: 0.28. The archive manager for the Mac. Free. No tricks.">
+<meta property="og:image" content="https://burakgon.github.io/openzip-mac/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OPEN IT, in large black letters under one red line. Below: A program of 212 MB, made into a ZIP. 7-Zip: 11.9 seconds. OpenZip 1.2: 0.28.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" type="image/png" href="images/icon.png">
+<meta name="twitter:title" content="OpenZip: Open it.">
+<meta name="twitter:description" content="A program of 212 MB, made into a ZIP. 7-Zip: 11.9 seconds. OpenZip 1.2: 0.28. The archive manager for the Mac. Free. No tricks.">
+<meta name="twitter:image" content="https://burakgon.github.io/openzip-mac/images/og.png">
+<!--
+
+    ▬▬▬  OPENZIP
+
+    One file of HTML, one typeface, three pictures, a few lines of script.
+    No framework. No tracker. No cookie. Nothing from anyone else's server.
+    You read the source before you install an app. Good habit.
+    The app's own is next door: https://github.com/burakgon/openzip-mac
+
+-->
 <style>
-  :root {
-    --ink: #111318;
-    --soft: #5b6170;
-    --faint: #8a90a0;
-    --page: #f6f7fb;
-    --card: rgba(255, 255, 255, 0.72);
-    --line: rgba(17, 19, 24, 0.09);
-    --tint: #3d6bff;
-    --tint-ink: #ffffff;
-    --glow-a: rgba(61, 107, 255, 0.22);
-    --glow-b: rgba(140, 92, 255, 0.18);
-    --shadow: 0 30px 80px rgba(30, 40, 90, 0.16);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ink: #f2f3f7;
-      --soft: #a7adbd;
-      --faint: #7a8092;
-      --page: #0b0c11;
-      --card: rgba(255, 255, 255, 0.055);
-      --line: rgba(255, 255, 255, 0.1);
-      --tint: #6b8dff;
-      --tint-ink: #0b0c11;
-      --glow-a: rgba(61, 107, 255, 0.28);
-      --glow-b: rgba(140, 92, 255, 0.2);
-      --shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    color: var(--ink);
-    background: var(--page);
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  /* Two soft lights behind the top of the page, in the colors of the icon. */
-  body::before {
-    content: "";
-    position: absolute;
-    inset: -200px 0 auto 0;
-    height: 1100px;
-    background:
-      radial-gradient(620px 420px at 22% 30%, var(--glow-a), transparent 70%),
-      radial-gradient(560px 460px at 80% 22%, var(--glow-b), transparent 70%);
-    pointer-events: none;
-    z-index: -1;
-  }
-  a { color: var(--tint); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+/* Three inks: paper, black, and one red line. The house style of BGN Research. */
 
-  nav { display: flex; align-items: center; gap: 12px; padding: 22px 0; }
-  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 18px; color: var(--ink); }
-  nav .brand img { width: 30px; height: 30px; }
-  nav .links { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
-  nav .links a { color: var(--soft); }
-  nav .links a:hover { color: var(--ink); text-decoration: none; }
+/* The one typeface we ship: Noto Serif Display Black, cut down to Latin. See fonts/OFL.txt */
+@font-face {
+  font-family: D;
+  src: url(fonts/NotoSerifDisplay-Black-latin.woff2) format('woff2');
+  font-weight: 900;
+  font-display: block;
+}
 
-  header { text-align: center; padding: 46px 0 28px; }
-  header img.icon { width: 132px; height: 132px; filter: drop-shadow(0 18px 30px rgba(40, 60, 160, 0.28)); }
-  h1 {
-    font: 700 clamp(40px, 6.4vw, 68px)/1.04 -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif;
-    letter-spacing: -0.03em;
-    margin: 18px 0 14px;
-  }
-  header p.lead { font-size: clamp(18px, 2.2vw, 22px); color: var(--soft); max-width: 720px; margin: 0 auto 28px; }
-  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .button {
-    display: inline-flex; align-items: center; gap: 9px;
-    padding: 13px 24px; border-radius: 999px;
-    font-weight: 600; font-size: 17px;
-    border: 1px solid var(--line);
-    background: var(--card); color: var(--ink);
-    backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .button:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 10px 30px rgba(40, 60, 160, 0.18); }
-  .button.primary { background: var(--tint); color: var(--tint-ink); border-color: transparent; }
-  .button svg { width: 18px; height: 18px; fill: currentColor; }
-  .small { font-size: 14px; color: var(--faint); margin-top: 14px; }
+:root {
+  --paper: #EEE9DD;
+  --ink: #0B0B0A;
+  --red: #F5391B;
+  --grey: color-mix(in srgb, var(--ink) 55%, var(--paper));   /* what was: still readable, no longer the point */
+  /* Drawn for a screen of 1920 × 1080 at most. On anything larger it stops growing and keeps
+     to the middle. Only the colours and the red line still run from edge to edge. */
+  --vw: min(1vw, 19.2px);
+  --vh: min(1svh, 10.8px);
+  --side: max(0px, 50vw - 960px);
+  --m0: clamp(18px, 2.6vw, 48px);
+  --m: calc(var(--m0) + var(--side));       /* page margin */
+  --g: clamp(12px, 1.6vw, 28px);            /* gutter */
+  --lw: clamp(3px, .42vw, 7px);             /* the weight of the line */
+  --pad: clamp(72px, 10vw, 170px);          /* breathing room of a section */
+  --gap: clamp(44px, 6.4vw, 116px);         /* between a line and the thing it is about */
+  --rule: color-mix(in srgb, currentColor 28%, transparent);
+  --D: D, 'Noto Serif Display', Didot, 'Bodoni 72', 'Bodoni MT', Georgia, serif;
+  --S: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* Every shout is the same size: the longest, UNPACK IT., just fits a phone. */
+  --sfs: min(var(--vw) * 14.6, var(--vh) * 26);
+}
 
-  .shot { margin: 44px auto 0; max-width: 1000px; }
-  .shot img { width: 100%; height: auto; display: block; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 clamp(16px, 1.2vw, 20px)/1.45 var(--S);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+h1, h2, p, figure, ul, ol { margin: 0; }
+ul, ol { list-style: none; padding: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+::selection { background: var(--red); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 0; z-index: 200; background: var(--ink); color: var(--paper); padding: .8em 1em; }
+.skip:focus { left: var(--m); top: var(--m0); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  section { padding: 72px 0 0; }
-  h2 {
-    font: 700 clamp(28px, 3.6vw, 40px)/1.12 -apple-system, "SF Pro Display", sans-serif;
-    letter-spacing: -0.022em; margin: 0 0 12px; text-align: center;
-  }
-  section > .wrap > p.sub { text-align: center; color: var(--soft); max-width: 700px; margin: 0 auto 36px; font-size: 19px; }
+/* The small capitals of the house. Every label on the page is set in these. */
+.bar, .draw, .meta, .cap, .src, .lab, .bench caption, .bench thead th, .formats dt, .links2, .foot {
+  font: 800 clamp(11px, .8vw, 13px)/1.2 var(--S);
+  letter-spacing: .11em; text-transform: uppercase;
+}
 
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px;
-    backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6);
-  }
-  .card .glyph {
-    width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px;
-    background: linear-gradient(140deg, var(--tint), #8c5cff); color: #fff;
-  }
-  .card .glyph svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .card h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.01em; }
-  .card p { margin: 0; color: var(--soft); font-size: 15.5px; }
 
-  .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 44px; align-items: center; }
-  .split.flip { grid-template-columns: 1.25fr 1fr; }
-  .split.flip .text { order: 2; }
-  .split h2 { text-align: left; }
-  .split p { color: var(--soft); margin: 0 0 14px; }
-  .split ul { margin: 0; padding: 0; list-style: none; color: var(--soft); }
-  .split li { padding: 5px 0 5px 28px; position: relative; }
-  .split li::before {
-    content: ""; position: absolute; left: 2px; top: 13px; width: 14px; height: 8px;
-    border-left: 2.4px solid var(--tint); border-bottom: 2.4px solid var(--tint); transform: rotate(-45deg);
-  }
-  .split li b { color: var(--ink); font-weight: 600; }
-  .split img { width: 100%; height: auto; display: block; }
+/* ───────────────────────── HERO ───────────────────────── */
 
-  .formats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 880px; margin: 0 auto; }
-  .formats span {
-    padding: 6px 13px; border-radius: 999px; font-size: 14.5px; font-weight: 550;
-    background: var(--card); border: 1px solid var(--line); color: var(--soft);
-  }
-  .formats span.write { color: var(--ink); border-color: color-mix(in srgb, var(--tint) 55%, transparent); }
-  .legend { text-align: center; color: var(--faint); font-size: 14px; margin-top: 16px; }
-  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--tint); margin: 0 6px 0 14px; vertical-align: -1px; }
+.hero {
+  min-height: min(100svh, 1080px); display: flex; flex-direction: column;
+  padding: 0 var(--m) calc(var(--m0) * 1.2);
+  --fs: min(var(--vw) * 20.5, var(--vh) * 30);       /* OPEN IT., as wide as the page */
+  --lede: clamp(16px, 1.36vw, 23px);
+}
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 1em; padding: calc(var(--m0) * .62) 0; }
+.bar a { text-decoration: none; }
+.brand { display: flex; align-items: center; }
+.mark { display: block; width: 2em; height: .46em; background: var(--red); margin-right: .85em; }
+.links { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 40px); }
+.links a:hover, .src a:hover, .links2 a:hover, .foot a:hover { color: var(--red); }
+.lift { flex: 1 1 0; min-height: calc(var(--m0) * 1.4); }
+.draw { padding-bottom: .9em; }
+.line { display: block; height: var(--lw); margin: 0 calc(var(--m) * -1); background: var(--red); }
+.mega {
+  margin: calc(var(--fs) * .03) 0 0 -.035em; white-space: nowrap;
+  font: 900 var(--fs)/.8 var(--D); letter-spacing: -.03em; text-transform: uppercase;
+}
+.sink { flex: 1.6 1 0; min-height: calc(var(--gap) * .6); }
+.under { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap); align-items: start; }
+.lede { font-size: var(--lede); line-height: 1.32; max-width: 34em; }
+.lede strong { display: block; margin-bottom: .5em; font: 900 clamp(22px, calc(var(--vw) * 2.3), 44px)/1.05 var(--D); letter-spacing: -.016em; text-wrap: balance; }
+.get { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6em 1.6em; margin-top: clamp(26px, 3vw, 52px); }
+.get .src { margin-top: 0; }
+.dl {
+  display: inline-block; text-decoration: none; padding-bottom: .08em;
+  font: 900 clamp(30px, calc(var(--vw) * 3.6), 66px)/1.1 var(--D); letter-spacing: -.022em;
+  background: linear-gradient(var(--red), var(--red)) 0 100% / 100% var(--lw) no-repeat;
+  transition: background-size .3s cubic-bezier(.65, 0, .2, 1);
+}
+.dl:hover { background-size: 100% 100%; }
+.meta { margin-top: 1.2em; opacity: .62; }
+.shot { margin: 0; }
+.shot img { width: 100%; }
+.cap { margin-top: 1em; opacity: .62; }
 
-  .safety { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 40px; max-width: 900px; margin: 0 auto; }
-  .safety div { color: var(--soft); font-size: 16px; }
-  .safety b { color: var(--ink); display: block; font-weight: 600; margin-bottom: 2px; }
 
-  .cta { text-align: center; padding: 84px 0 30px; }
-  .cta h2 { margin-bottom: 20px; }
+/* ───────────────────────── THE ACTS ─────────────────────
+   Every screen after the first is built the same way: a shout on top,
+   the claim under it, a picture beside it. Nothing else. */
 
-  footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 26px 0 44px; color: var(--faint); font-size: 14px; text-align: center; }
-  footer a { color: var(--soft); }
+.act {
+  border-top: 1px solid; padding: var(--pad) var(--m);
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap); align-items: end;
+}
+.shout {
+  grid-column: 1 / -1; margin-left: -.035em; white-space: nowrap;
+  font: 900 var(--sfs)/.83 var(--D); letter-spacing: -.03em; text-transform: uppercase;
+}
+.claim { grid-column: 1; }
+.plate { grid-column: 2; margin: 0; }
+.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.flip .claim { grid-column: 2; grid-row: 2; }
+.flip .plate { grid-column: 1; grid-row: 2; }
+.plate.tall img { width: min(100%, 560px); margin-left: auto; }
+.plate.tall .cap { text-align: right; }
+.say { font: 900 clamp(22px, calc(var(--vw) * 2.3), 44px)/1.08 var(--D); letter-spacing: -.016em; text-wrap: balance; }
+/* The remark. The dash in front of it is the line. */
+.nb { position: relative; margin-top: .62em; padding-left: 1.5em; color: var(--red); font: 900 clamp(19px, calc(var(--vw) * 1.8), 34px)/1.08 var(--D); letter-spacing: -.016em; text-wrap: balance; }
+.nb::before { content: ''; position: absolute; left: 0; top: .44em; width: 1em; height: .15em; background: currentColor; }
+.facts { margin-top: clamp(28px, 3vw, 52px); max-width: 34em; border-top: 1px solid var(--rule); }
+.facts li { padding: .62em 0 .68em; border-bottom: 1px solid var(--rule); }
+.src { display: flex; flex-wrap: wrap; gap: .5em 1.5em; margin-top: 1.6em; opacity: .62; }
+.src a { text-decoration: none; }
+.src a::after { content: ' ↗'; }
+.src:hover { opacity: 1; }
+/* Redaction. Selecting the bar will tell you what you already know. */
+.rx { display: inline-block; vertical-align: -.04em; width: 3.6em; height: .78em; overflow: hidden; background: var(--ink); color: var(--ink); line-height: .78; }
 
-  @media (max-width: 860px) {
-    .grid { grid-template-columns: 1fr; }
-    .split, .split.flip { grid-template-columns: 1fr; gap: 22px; }
-    .split.flip .text { order: 0; }
-    .split h2 { text-align: center; }
-    .safety { grid-template-columns: 1fr; }
-    nav .links a.hide { display: none; }
-  }
+
+/* ───────────────────────── THE NUMBERS ────────────────── */
+
+.a-zip { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.a-zip .claim { max-width: 46em; }
+.how { margin-top: 1.4em; max-width: 36em; }
+/* No chart. Two lines, to scale: the grey one is how long it took, the red one how long it takes. */
+.scale { margin: 0; }
+.run + .run { margin-top: clamp(22px, 2.4vw, 40px); }
+.run p { display: flex; align-items: baseline; gap: .9em; margin-bottom: .45em; }
+.run b { font: 900 clamp(26px, calc(var(--vw) * 3), 56px)/1 var(--D); letter-spacing: -.02em; }
+.run i { display: block; height: var(--lw); width: calc(var(--t) / 11.9 * 100%); background: var(--grey); }
+.run.now i { background: var(--red); }
+.scale figcaption { margin-top: 1.4em; opacity: .62; }
+.bench { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.bench caption { caption-side: top; text-align: left; padding-bottom: 1.2em; line-height: 1.5; }
+.bench caption span { opacity: .62; }
+.bench th, .bench td { padding: .5em var(--g) .55em 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+.bench thead th { border-bottom: 1px solid; font-weight: 800; }
+.bench tbody th { font-weight: 400; }
+.bench td { white-space: nowrap; }
+.bench .was { color: var(--grey); }
+.bench .to { color: var(--grey); padding: 0 .3em; }
+.bench b { font: 900 clamp(22px, calc(var(--vw) * 2.2), 42px)/1 var(--D); letter-spacing: -.01em; }
+.fine-print { max-width: 46em; opacity: .75; font-size: .9em; }
+
+
+/* ───────────────────────── THE FORMATS ────────────────── */
+
+.formats { grid-column: 1 / -1; display: grid; gap: clamp(24px, 3vw, 48px); }
+.formats dl { margin: 0; }
+.formats dt { margin-bottom: .9em; }
+.formats dd { margin: 0; font: 900 clamp(22px, calc(var(--vw) * 2.5), 48px)/1.18 var(--D); letter-spacing: -.012em; }
+.formats dd span { white-space: nowrap; }
+.formats dd span:not(:last-child)::after { content: '/'; padding-left: .3em; color: var(--red); }
+.formats .read dd { color: var(--grey); }
+
+
+/* ───────────────────────── THE END ────────────────────── */
+
+.end { background: var(--ink); color: var(--paper); padding: var(--pad) var(--m) calc(var(--pad) * .55); }
+.end-say { max-width: 22em; font: 900 clamp(24px, calc(var(--vw) * 2.6), 48px)/1.1 var(--D); letter-spacing: -.018em; text-wrap: balance; }
+.end .nb { margin-top: 1em; max-width: 26em; }
+.reg { margin-top: var(--gap); border-top: 1px solid var(--rule); }
+.reg li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: var(--g); align-items: baseline; padding: .6em 0 .7em; border-bottom: 1px solid var(--rule); }
+.reg b { font: 900 clamp(22px, calc(var(--vw) * 2.4), 44px)/1.04 var(--D); letter-spacing: -.018em; }
+.reg span { max-width: 30em; opacity: .82; }
+.keep { margin-top: var(--pad); }
+.end .dl:hover { color: var(--ink); }
+.links2 { display: flex; flex-wrap: wrap; gap: 1.2em 2.4em; margin-top: clamp(28px, 3.4vw, 60px); }
+.links2 a { text-decoration: none; border-bottom: 2px solid var(--red); padding-bottom: .35em; }
+.star { margin-top: 1.6em; opacity: .62; max-width: 30em; }
+
+.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1em 2em; padding: 1.3em var(--m) calc(var(--m0) * .9); background: var(--ink); color: var(--paper); border-top: 1px solid var(--rule); }
+.foot a { text-decoration: none; }
+.fine { flex: 0 0 100%; opacity: .62; font: 400 13px/1.5 var(--S); letter-spacing: 0; text-transform: none; }
+.fine > span { display: block; max-width: 62em; }
+.fine + .fine { margin-top: -.4em; }
+.fine b { font-weight: 700; }
+
+
+/* ─────────────────────── PORTRAIT ─────────────────────── */
+
+@media (max-aspect-ratio: 4/5), (max-width: 720px) {
+  .hero { min-height: 0; }
+  .lift { flex: none; min-height: calc(var(--m0) * 2.6); }
+  .sink { flex: none; }
+  .links a:first-child { display: none; }
+  .under, .act { grid-template-columns: minmax(0, 1fr); }
+  .claim, .plate, .flip .claim, .flip .plate { grid-column: 1; grid-row: auto; }
+  .plate.tall img { margin: 0 auto; }
+  .plate.tall .cap { text-align: left; }
+  .reg li { grid-template-columns: minmax(0, 1fr); row-gap: .3em; }
+}
+@media (max-width: 720px) {
+  .bench thead { display: none; }
+  .bench, .bench caption, .bench tbody, .bench tr, .bench th, .bench td { display: block; }
+  .bench tr { padding: .9em 0 .7em; border-bottom: 1px solid var(--rule); }
+  .bench th, .bench td { padding: .2em 0; border: 0; }
+  .bench tbody th { font-weight: 700; margin-bottom: .2em; }
+  .bench td { display: flex; align-items: baseline; gap: .3em; }
+  .bench td::before { content: attr(data-l); flex: 1; font: 800 11px/1.2 var(--S); letter-spacing: .11em; text-transform: uppercase; opacity: .62; }
+}
+
+
+/* ─────────────────────── CALM ─────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+@media print {
+  .skip, .links, .js-only { display: none !important; }
+  .end, .foot { background: none; color: var(--ink); }
+  .act { break-inside: avoid; }
+}
+html:not(.js) .js-only { display: none; }
 </style>
+<script>document.documentElement.className = 'js';</script>
 </head>
 <body>
 
-<div class="wrap">
-  <nav>
-    <a class="brand" href="#"><img src="images/icon.png" alt="">OpenZip</a>
+<a class="skip" href="#keep">Skip to the download</a>
+
+<header class="hero" id="top">
+  <nav class="bar" aria-label="Primary">
+    <a class="brand" href="#top"><i class="mark"></i>OpenZip</a>
     <div class="links">
-      <a class="hide" href="#features">Features</a>
-      <a class="hide" href="#formats">Formats</a>
-      <a class="hide" href="#safety">Safety</a>
-      <a href="https://github.com/burakgon/openzip-mac">GitHub</a>
+      <a href="#numbers">The numbers</a>
+      <a href="#keep">Download</a>
     </div>
   </nav>
 
-  <header>
-    <img class="icon" src="images/icon.png" alt="OpenZip icon">
-    <h1>The archive manager<br>the Mac was missing.</h1>
-    <p class="lead">Open an archive like a folder. Look inside, pull a file out, drop a file in, rename, delete — without extracting anything first.</p>
-    <div class="actions">
-      <a class="button primary" href="https://github.com/burakgon/openzip-mac/releases/latest/download/OpenZip.dmg">
-        <svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1ZM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5Z"/></svg>
-        Download for macOS
-      </a>
-      <a class="button" href="https://github.com/burakgon/openzip-mac">
-        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-        Source on GitHub
-      </a>
-    </div>
-    <p class="small">Free and open source · macOS 26 or later · Apple silicon and Intel · 7 MB</p>
+  <div class="lift"></div>
+  <p class="draw">Archive manager for the Mac.</p>
+  <i class="line" aria-hidden="true"></i>
+  <h1 class="mega">Open it.</h1>
+  <div class="sink"></div>
 
-    <div class="shot">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="images/hero-dark.png">
-        <img src="images/hero-light.png" width="1292" height="832" alt="An OpenZip window showing the folders and files inside a ZIP archive">
-      </picture>
+  <div class="under">
+    <div>
+      <p class="lede"><strong>Look inside an archive, take one file out, drop one in. Nothing is unpacked first.</strong> OpenZip opens ZIP, 7z, RAR and fifty more formats as if they were folders. Free and open source. No rent. No tricks.</p>
+      <p class="get">
+        <a class="dl" href="https://github.com/burakgon/openzip-mac/releases/latest/download/OpenZip.dmg">Download</a>
+        <span class="src"><a href="https://github.com/burakgon/openzip-mac">Source</a></span>
+      </p>
+      <p class="meta">macOS 26 or later · Apple silicon and Intel · MIT License</p>
     </div>
-  </header>
-</div>
+    <figure class="shot">
+      <img src="images/hero-light-1292.webp" srcset="images/hero-light-1292.webp 1292w, images/hero-light-2584.webp 2584w" sizes="(max-aspect-ratio: 4/5), (max-width: 720px) 100vw, 56vw" width="1292" height="832" fetchpriority="high" alt="An OpenZip window showing what is inside a ZIP archive: folders in a sidebar, and a list of folders and files with their sizes, packed sizes and kinds, two of them selected.">
+      <figcaption class="cap">Aurora Brand Kit.zip, opened like a folder.</figcaption>
+    </figure>
+  </div>
+</header>
 
-<section id="features">
-  <div class="wrap">
-    <h2>What WinRAR is to Windows.</h2>
-    <p class="sub">macOS extracts whole archives and makes ZIPs of folders, and stops there. OpenZip is the rest, in one native app that costs nothing.</p>
-    <div class="grid">
-      <div class="card">
-        <div class="glyph"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></div>
-        <h3>Archives open like folders</h3>
-        <p>A sidebar of folders, a list you can sort and search, Quick Look with the space bar. Nothing is unpacked to show it.</p>
-      </div>
-      <div class="card">
-        <div class="glyph"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
-        <h3>Change them in place</h3>
-        <p>Drop files in, delete, rename, move, make folders. The archive is rewritten, not extracted and packed again.</p>
-      </div>
-      <div class="card">
-        <div class="glyph"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg></div>
-        <h3>Take out only what you need</h3>
-        <p>Drag one file out of a 20 GB backup to the Finder, or copy it there with ⌘C and ⌘V. Only that file is extracted.</p>
-      </div>
-      <div class="card">
-        <div class="glyph"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-        <h3>Passwords that hide everything</h3>
-        <p>AES-256 for ZIP, 7z and RAR. For 7z and RAR even the names of the files are encrypted. Remembered in your keychain, if you say so.</p>
-      </div>
-      <div class="card">
-        <div class="glyph"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
-        <h3>Every option that matters</h3>
-        <p>Six levels, methods and dictionary sizes, solid archives, split volumes, recovery records, profiles to keep your choices in.</p>
-      </div>
-      <div class="card">
-        <div class="glyph"><svg viewBox="0 0 24 24"><path d="M5 5h14v10H5zM9 19h6M12 15v4"/></svg></div>
-        <h3>At home in the Finder</h3>
-        <p>“Extract Here” and “Compress to ZIP” in the Finder’s menu, drag and drop both ways, drop anything on the Dock icon.</p>
-      </div>
+<main>
+
+<!-- The numbers come from CHANGELOG.md, 1.2.0. When they change there, they change here,
+     in the two lines drawn to scale (their --t), and in agents.txt. -->
+<section class="act a-zip" id="numbers" aria-labelledby="zip-h">
+  <h2 class="shout" id="zip-h">Zip it.</h2>
+  <div class="claim">
+    <p class="say">A program of 212 MB, made into a ZIP. 7-Zip took 11.9 seconds. OpenZip 1.2 takes 0.28.</p>
+    <p class="nb">Three percent larger. Forty times sooner.</p>
+    <p class="how">Since 1.2 OpenZip makes, extracts and tests ZIP archives with a helper of its own. It cuts every file into parts of a megabyte and compresses them all at once, the way pigz and Bun do, so even one large file keeps every core busy. Photos, videos and archives inside an archive are recognized from a few samples and stored as they are.</p>
+  </div>
+
+  <figure class="scale">
+    <div class="run" style="--t: 11.9">
+      <p><span class="lab">7-Zip</span> <b>11.9 s</b></p>
+      <i></i>
     </div>
+    <div class="run now" style="--t: .28">
+      <p><span class="lab">OpenZip 1.2</span> <b>0.28 s</b></p>
+      <i></i>
+    </div>
+    <figcaption class="lab">To scale.</figcaption>
+  </figure>
+
+  <table class="bench">
+    <caption>Seconds, on a machine with 24 cores <span>· before: 7-Zip, which did all of this until 1.2 · after: OpenZip 1.2</span></caption>
+    <thead>
+      <tr><th scope="col"><span class="vh">Archive</span></th><th scope="col">Making</th><th scope="col">Extracting</th><th scope="col">Testing</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">11,000 small files, 144 MB</th>
+        <td data-l="Making"><span class="was">1.09</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.17</b></td>
+        <td data-l="Extracting"><span class="was">0.56</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.15</b></td>
+        <td data-l="Testing"><span class="was">0.36</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.07</b></td>
+      </tr>
+      <tr>
+        <th scope="row">One program of 212 MB</th>
+        <td data-l="Making"><span class="was">11.9</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.28</b></td>
+        <td data-l="Extracting"><span class="was">0.66</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.50</b></td>
+        <td data-l="Testing"><span class="was">0.62</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.49</b></td>
+      </tr>
+      <tr>
+        <th scope="row">256 MB that does not compress</th>
+        <td data-l="Making"><span class="was">0.34</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.10</b></td>
+        <td data-l="Extracting"><span class="was">0.09</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.02</b></td>
+        <td data-l="Testing"><span class="was">0.07</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.01</b></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div>
+    <p class="fine-print">At Normal an archive comes out about 3% larger than 7-Zip made it. Whatever is out of the ordinary still goes to 7-Zip: passwords, volumes, damaged or unusual archives, and the levels Maximum and Ultra, whose slower deflate makes smaller archives. The tests compare what the two write and what they extract.</p>
+    <p class="src"><a href="https://github.com/burakgon/openzip-mac/blob/main/CHANGELOG.md#120">Changelog</a><a href="https://github.com/burakgon/openzip-mac/tree/main/Packages/OpenZipKit/Sources/ozip">The helper</a></p>
   </div>
 </section>
 
-<section>
-  <div class="wrap split">
-    <div class="text">
-      <h2>Create archives your way.</h2>
-      <p>The window WinRAR calls “Archive name and parameters”, as a Mac would have it.</p>
-      <ul>
-        <li><b>ZIP, 7z, TAR, TAR.GZ, TAR.XZ</b> and more, RAR with RARLAB’s RAR</li>
-        <li><b>No Mac litter</b>: no .DS_Store, no __MACOSX in what you send to Windows</li>
-        <li><b>Split into volumes</b> for email, FAT32 or any size</li>
-        <li><b>Self-extracting</b>: a 7z that opens on any Windows PC without extra software</li>
-        <li><b>One archive per item</b>, test when done, originals to the Trash</li>
-        <li><b>Convert</b> any archive into another format</li>
-      </ul>
-    </div>
-    <img src="images/new-archive-light.png" width="672" height="817" alt="The New Archive window with name, format, compression levels and password">
+<section class="act" aria-labelledby="make-h">
+  <h2 class="shout" id="make-h">Make it.</h2>
+  <div class="claim">
+    <p class="say">ZIP, 7z, TAR or RAR. Six levels from Store to Ultra. Volumes of any size. A 7z that opens itself on any Windows PC.</p>
+    <p class="nb">No .DS_Store. No __MACOSX. Windows will never know.</p>
+    <ul class="facts">
+      <li>Method, dictionary, solid blocks and the number of cores, behind More.</li>
+      <li>One archive per item, a test when it is done, the originals to the Trash.</li>
+      <li>Any archive converts into any format OpenZip makes.</li>
+      <li>RAR is written by RARLAB’s own RAR: shareware, downloaded from rarlab.com when you ask.</li>
+    </ul>
+  </div>
+  <figure class="plate tall">
+    <img src="images/new-archive-light-672.webp" srcset="images/new-archive-light-672.webp 672w, images/new-archive-light-1344.webp 1344w" sizes="(max-aspect-ratio: 4/5), (max-width: 720px) 100vw, 560px" width="672" height="817" loading="lazy" alt="The New Archive window: name, location, format, six compression levels from Store to Ultra, a password, and switches to leave out .DS_Store, keep symbolic links, test the archive and move the originals to the Trash.">
+    <figcaption class="cap">New Archive. Name, format, level, password.</figcaption>
+  </figure>
+</section>
+
+<section class="act flip" aria-labelledby="unpack-h">
+  <h2 class="shout" id="unpack-h">Unpack it.</h2>
+  <div class="claim">
+    <p class="say">Extract Here never leaves a hundred loose files in Downloads. One item comes out as it is. Many get a folder.</p>
+    <p class="nb">It asks before it replaces anything. Once, or for every file.</p>
+    <ul class="facts">
+      <li>Drag one file out of a 20 GB backup, or copy it with ⌘C. Only that file is extracted.</li>
+      <li>Files appear when the extraction is complete, not before.</li>
+      <li>What came from the internet stays marked as such, so Gatekeeper still checks it.</li>
+      <li>Before anything comes out: sizes, CRC32, the SHA-256 of the archive, a test of every file.</li>
+      <li>Extract Here and Compress to ZIP in the Finder’s own menu, once you switch them on.</li>
+    </ul>
+  </div>
+  <figure class="plate">
+    <img src="images/conflict-dark-1292.webp" srcset="images/conflict-dark-1292.webp 1292w, images/conflict-dark-2584.webp 2584w" sizes="(max-aspect-ratio: 4/5), (max-width: 720px) 100vw, 56vw" width="1292" height="832" loading="lazy" alt="OpenZip in the middle of an extraction, asking what to do: Notes.md already exists in the destination. Both versions are listed with their sizes and dates, with the buttons Stop, Skip, Keep Both and Replace, and a box to do the same for every other file that exists.">
+    <figcaption class="cap">Notes.md exists already. Both versions, then the question.</figcaption>
+  </figure>
+</section>
+
+<section class="act" aria-labelledby="lock-h">
+  <h2 class="shout" id="lock-h">Lock it.</h2>
+  <div class="claim">
+    <p class="say">AES-256 for ZIP, 7z and RAR. In 7z and RAR the names can be <span class="rx">hidden</span> too.</p>
+    <p class="nb">One switch more, and without the password there is nothing to see. Not one name.</p>
+  </div>
+  <ul class="facts">
+    <li>Passwords go to your keychain only if you say so, where you type them.</li>
+    <li>OpenZip tries the ones it remembers before it asks.</li>
+    <li>A password never appears on a command line, where other programs could read it. It goes to 7-Zip through a pipe.</li>
+  </ul>
+</section>
+
+<section class="act" aria-labelledby="name-h">
+  <h2 class="shout" id="name-h">Name it.</h2>
+  <div class="claim">
+    <p class="say">If it is an archive, it opens. With its passwords, its volumes and its hidden names.</p>
+  </div>
+  <div class="formats">
+    <dl>
+      <dt>Opened, made and changed in place</dt>
+      <dd><span>ZIP</span> <span>7z</span> <span>RAR</span> <span>TAR</span> <span>TAR.GZ</span> <span>TAR.BZ2</span> <span>TAR.XZ</span> <span>GZ</span> <span>BZ2</span> <span>XZ</span> <span>WIM</span></dd>
+    </dl>
+    <dl class="read">
+      <dt>Opened</dt>
+      <dd><span>ZIPX</span> <span>Zstandard</span> <span>LZMA</span> <span>Z</span> <span>CAB</span> <span>ARJ</span> <span>LZH</span> <span>CPIO</span> <span>XAR</span> <span>ISO</span> <span>UDF</span> <span>DMG</span> <span>VHD</span> <span>VHDX</span> <span>VMDK</span> <span>VDI</span> <span>QCOW2</span> <span>APFS</span> <span>HFS+</span> <span>NTFS</span> <span>FAT</span> <span>ext4</span> <span>SquashFS</span> <span>PKG</span> <span>RPM</span> <span>DEB</span> <span>JAR</span> <span>APK</span> <span>IPA</span> <span>MSI</span> <span>NSIS</span> <span>CHM</span> <span>.001</span> <span>.part1.rar</span></dd>
+    </dl>
   </div>
 </section>
 
-<section>
-  <div class="wrap split flip">
-    <div class="text">
-      <h2>Extract without regrets.</h2>
-      <p>“Extract Here” never leaves a hundred loose files in Downloads: one item comes out as it is, many get a folder.</p>
-      <ul>
-        <li><b>Asks before replacing</b>, once or for every file, and shows both versions</li>
-        <li><b>Nothing half-done</b>: files appear when the extraction is complete</li>
-        <li><b>Downloads stay downloads</b>: Gatekeeper still checks what comes out</li>
-        <li><b>Resource forks and tags</b> are folded back into their files</li>
-      </ul>
-    </div>
-    <img src="images/conflict-dark.png" width="1292" height="832" alt="OpenZip asking what to do about a file that already exists, showing both versions">
+<!-- The end: how it treats other people's files, and where to get it. -->
+<section class="end" id="keep" aria-labelledby="keep-h">
+  <p class="end-say">OpenZip is free and open source. No account. No analytics. No trial. No rent. No tricks.</p>
+  <p class="nb">On its own it asks the internet one question: is there an update? You can tell it not to.</p>
+
+  <ul class="reg">
+    <li><b>The engine</b><span>runs in a process of its own. A hostile archive can crash it, never the app.</span></li>
+    <li><b>Every file</b><span>stays inside the folder you chose, ../../ and links that point outside included.</span></li>
+    <li><b>The ZIP helper</b><span>steps aside when it is not sure of an archive, and 7-Zip does the work.</span></li>
+    <li><b>7-Zip</b><span>is built from its own source, checked by SHA-256.</span></li>
+    <li><b>Every update</b><span>is signed with the project’s own key, and the app is notarized by Apple.</span></li>
+  </ul>
+
+  <div class="keep">
+    <h2 class="shout" id="keep-h">Keep it.</h2>
+    <p class="get">
+      <a class="dl" href="https://github.com/burakgon/openzip-mac/releases/latest/download/OpenZip.dmg">Download OpenZip</a>
+    </p>
+    <p class="meta">macOS 26 or later · Apple silicon and Intel · Drag it to Applications. That is the installer.</p>
+    <p class="links2">
+      <a href="https://github.com/burakgon/openzip-mac">Source</a>
+      <a href="https://github.com/burakgon/openzip-mac/releases">Releases</a>
+      <a href="https://github.com/burakgon/openzip-mac/issues">Issues</a>
+      <a href="https://github.com/burakgon/openzip-mac#build-it-yourself">Build it yourself</a>
+    </p>
+    <p class="star">If it saved you a purchase, a star on GitHub helps the next person find it.</p>
   </div>
 </section>
 
-<section>
-  <div class="wrap split">
-    <div class="text">
-      <h2>Know what you have.</h2>
-      <p>The Info panel tells you everything about a file before you extract it, and about the archive itself.</p>
-      <ul>
-        <li><b>Sizes, ratio, CRC32</b>, method and permissions per file</li>
-        <li><b>Test</b> every file of an archive for damage</li>
-        <li><b>SHA-256</b> of the archive, to compare with its source</li>
-        <li><b>Comments</b>, recovery records and locks for RAR</li>
-      </ul>
-    </div>
-    <img src="images/info-dark.png" width="1392" height="852" alt="The Info panel beside the file list, with the details of the selected file and of the archive">
-  </div>
-</section>
+</main>
 
-<section id="formats">
-  <div class="wrap">
-    <h2>If it is an archive, it opens.</h2>
-    <p class="sub">More than fifty formats, with passwords, split volumes and hidden file names.</p>
-    <div class="formats">
-      <span class="write">ZIP</span><span class="write">7z</span><span class="write">RAR</span><span class="write">TAR</span><span class="write">TAR.GZ</span><span class="write">TAR.BZ2</span><span class="write">TAR.XZ</span><span class="write">GZ</span><span class="write">BZ2</span><span class="write">XZ</span><span class="write">WIM</span>
-      <span>ZIPX</span><span>Zstandard</span><span>LZMA</span><span>Z</span><span>CAB</span><span>ARJ</span><span>LZH</span><span>CPIO</span><span>XAR</span><span>ISO</span><span>UDF</span><span>DMG</span><span>VHD</span><span>VHDX</span><span>VMDK</span><span>VDI</span><span>QCOW2</span><span>APFS</span><span>HFS+</span><span>NTFS</span><span>FAT</span><span>ext4</span><span>SquashFS</span><span>PKG</span><span>RPM</span><span>DEB</span><span>JAR</span><span>APK</span><span>IPA</span><span>MSI</span><span>NSIS</span><span>CHM</span><span>.001</span><span>.part1.rar</span>
-    </div>
-    <p class="legend"><i></i>also created and changed in place. RAR is written with RARLAB’s own RAR, which OpenZip sets up for you.</p>
-  </div>
-</section>
-
-<section id="safety">
-  <div class="wrap">
-    <h2>Careful with other people’s data.</h2>
-    <p class="sub">An archive is somebody else’s files, often from the internet. OpenZip treats it that way.</p>
-    <div class="safety">
-      <div><b>The engine runs in a process of its own</b>A damaged or hostile archive can at worst crash the helper, never the app.</div>
-      <div><b>Nothing escapes the folder you chose</b>Paths like ../../ and links that point outside stay inside the destination.</div>
-      <div><b>Passwords are never arguments</b>They go to 7-Zip through a pipe, where other programs cannot see them.</div>
-      <div><b>7-Zip is built from its source</b>Downloaded from its own repository, checked by SHA-256, compiled.</div>
-      <div><b>Signed twice</b>Notarized by Apple, and every update signed with the project’s own key.</div>
-      <div><b>No account, no analytics</b>The only network request is the check for updates, and you can turn it off.</div>
-    </div>
-  </div>
-</section>
-
-<div class="wrap cta">
-  <h2>Free. Open source. Yours.</h2>
-  <div class="actions">
-    <a class="button primary" href="https://github.com/burakgon/openzip-mac/releases/latest/download/OpenZip.dmg">
-      <svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1ZM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5Z"/></svg>
-      Download OpenZip
-    </a>
-    <a class="button" href="https://github.com/burakgon/openzip-mac#build-it-yourself">Build it yourself</a>
-  </div>
-  <p class="small">If it saves you a purchase, a star on GitHub helps other people find it.</p>
-</div>
-
-<footer>
-  <div class="wrap">
-    <a href="https://github.com/burakgon/openzip-mac">GitHub</a> · <a href="https://github.com/burakgon/openzip-mac/releases">Releases</a> · <a href="https://github.com/burakgon/openzip-mac/issues">Issues</a> · <a href="https://github.com/burakgon/openzip-mac/blob/main/LICENSE">MIT License</a>
-    <p>Built with <a href="https://7-zip.org">7-Zip</a> and <a href="https://sparkle-project.org">Sparkle</a>. OpenZip is an independent project, not affiliated with RARLAB, win.rar GmbH or 7-Zip. WinRAR and RAR are trademarks of their owners.</p>
-  </div>
+<footer class="foot">
+  <p>OpenZip</p>
+  <p>No further notice.</p>
+  <p><a href="agents.txt">Plain text</a></p>
+  <p><a href="#top">Open it again</a></p>
+  <p class="fine"><span>Built with <a href="https://7-zip.org">7-Zip</a> and <a href="https://sparkle-project.org">Sparkle</a>. MIT License. Not affiliated with RARLAB, win.rar GmbH or 7-Zip. WinRAR and RAR are trademarks of their owners. From <a href="https://bgnresearch.com/">BGN Research</a>.</span></p>
+  <p class="fine js-only" id="weight" hidden><span>So far this page has weighed <b></b>, pictures included. It keeps count as they arrive.</span></p>
 </footer>
 
+<script>
+/* The only script on the page. It weighs the page, and it says hello to people who read consoles. */
+(() => {
+  'use strict';
+
+  /* ── The scale ──────────────────────────────────────────────────
+     Everything this page has fetched so far, as it arrived over the wire,
+     counted by the browser itself. The pictures further down are added
+     when you scroll to them. */
+  const weight = document.getElementById('weight'), out = weight.querySelector('b');
+  const sizes = new Map();
+  const add = (entry) => {
+    sizes.set(entry.name, entry.encodedBodySize || entry.transferSize || 0);
+    let total = 0;
+    sizes.forEach((n) => { total += n; });
+    if (total > 0) {
+      out.textContent = Math.round(total / 1024) + ' KB';
+      weight.hidden = false;
+    }
+  };
+  try {
+    performance.getEntriesByType('navigation').forEach(add);
+    new PerformanceObserver((list) => list.getEntries().forEach(add)).observe({ type: 'resource', buffered: true });
+  } catch (e) {}
+
+  /* ── For those who read consoles ────────────────────────────── */
+  addEventListener('load', () => setTimeout(() => console.log(
+    '%c▬▬▬ %cOPENZIP%c\n0 trackers. 0 cookies.\nReading the source before installing an app. Good habit.\nThe app\'s: https://github.com/burakgon/openzip-mac\nThe page, without the mouse: agents.txt',
+    'color:#F5391B;font-weight:900', 'font-weight:900', ''), 80));
+})();
+</script>
 </body>
 </html>

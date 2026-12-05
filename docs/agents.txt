@@ -1,0 +1,72 @@
+OPENZIP
+Welcome. Leave the mouse outside. This is the whole page in plain text.
+
+OPEN IT.
+Look inside an archive, take one file out, drop one in. Nothing is unpacked first.
+OpenZip opens ZIP, 7z, RAR and fifty more formats as if they were folders. An archive manager for the Mac. Free and open source. No rent. No tricks.
+Download: https://github.com/burakgon/openzip-mac/releases/latest/download/OpenZip.dmg
+Source: https://github.com/burakgon/openzip-mac
+macOS 26 or later. Apple silicon and Intel. MIT License.
+
+ZIP IT.
+A program of 212 MB, made into a ZIP. 7-Zip took 11.9 seconds. OpenZip 1.2 takes 0.28.
+Three percent larger. Forty times sooner.
+Since 1.2 OpenZip makes, extracts and tests ZIP archives with a helper of its own. It cuts every file into parts of a megabyte and compresses them all at once, the way pigz and Bun do, so even one large file keeps every core busy. Photos, videos and archives inside an archive are recognized from a few samples and stored as they are.
+
+Seconds, on a machine with 24 cores. Before: 7-Zip, which did all of this until 1.2. After: OpenZip 1.2.
+
+                                 Making          Extracting      Testing
+11,000 small files, 144 MB       1.09 -> 0.17    0.56 -> 0.15    0.36 -> 0.07
+One program of 212 MB            11.9 -> 0.28    0.66 -> 0.50    0.62 -> 0.49
+256 MB that does not compress    0.34 -> 0.10    0.09 -> 0.02    0.07 -> 0.01
+
+At Normal an archive comes out about 3% larger than 7-Zip made it. Whatever is out of the ordinary still goes to 7-Zip: passwords, volumes, damaged or unusual archives, and the levels Maximum and Ultra, whose slower deflate makes smaller archives. The tests compare what the two write and what they extract.
+Changelog: https://github.com/burakgon/openzip-mac/blob/main/CHANGELOG.md#120
+The helper: https://github.com/burakgon/openzip-mac/tree/main/Packages/OpenZipKit/Sources/ozip
+
+MAKE IT.
+ZIP, 7z, TAR or RAR. Six levels from Store to Ultra. Volumes of any size. A 7z that opens itself on any Windows PC.
+No .DS_Store. No __MACOSX. Windows will never know.
+- Method, dictionary, solid blocks and the number of cores, behind More.
+- One archive per item, a test when it is done, the originals to the Trash.
+- Any archive converts into any format OpenZip makes.
+- RAR is written by RARLAB's own RAR: shareware, downloaded from rarlab.com when you ask.
+
+UNPACK IT.
+Extract Here never leaves a hundred loose files in Downloads. One item comes out as it is. Many get a folder.
+It asks before it replaces anything. Once, or for every file.
+- Drag one file out of a 20 GB backup, or copy it with Command-C. Only that file is extracted.
+- Files appear when the extraction is complete, not before.
+- What came from the internet stays marked as such, so Gatekeeper still checks it.
+- Before anything comes out: sizes, CRC32, the SHA-256 of the archive, a test of every file.
+- Extract Here and Compress to ZIP in the Finder's own menu, once you switch them on.
+
+LOCK IT.
+AES-256 for ZIP, 7z and RAR. In 7z and RAR the names can be hidden too.
+One switch more, and without the password there is nothing to see. Not one name.
+- Passwords go to your keychain only if you say so, where you type them.
+- OpenZip tries the ones it remembers before it asks.
+- A password never appears on a command line, where other programs could read it. It goes to 7-Zip through a pipe.
+
+NAME IT.
+If it is an archive, it opens. With its passwords, its volumes and its hidden names.
+Opened, made and changed in place: ZIP, 7z, RAR, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, GZ, BZ2, XZ, WIM.
+Opened: ZIPX, Zstandard, LZMA, Z, CAB, ARJ, LZH, CPIO, XAR, ISO, UDF, DMG, VHD, VHDX, VMDK, VDI, QCOW2, APFS, HFS+, NTFS, FAT, ext4, SquashFS, PKG, RPM, DEB, JAR, APK, IPA, MSI, NSIS, CHM, .001, .part1.rar.
+
+KEEP IT.
+OpenZip is free and open source. No account. No analytics. No trial. No rent. No tricks.
+On its own it asks the internet one question: is there an update? You can tell it not to.
+- The engine runs in a process of its own. A hostile archive can crash it, never the app.
+- Every file stays inside the folder you chose, ../../ and links that point outside included.
+- The ZIP helper steps aside when it is not sure of an archive, and 7-Zip does the work.
+- 7-Zip is built from its own source, checked by SHA-256.
+- Every update is signed with the project's own key, and the app is notarized by Apple.
+Download: https://github.com/burakgon/openzip-mac/releases/latest/download/OpenZip.dmg
+Drag it to Applications. That is the installer.
+Releases: https://github.com/burakgon/openzip-mac/releases
+Issues: https://github.com/burakgon/openzip-mac/issues
+Build it yourself: https://github.com/burakgon/openzip-mac#build-it-yourself
+
+Built with 7-Zip and Sparkle. MIT License. Not affiliated with RARLAB, win.rar GmbH or 7-Zip. WinRAR and RAR are trademarks of their owners. From BGN Research: https://bgnresearch.com/
+
+For people, with pictures: https://burakgon.github.io/openzip-mac/

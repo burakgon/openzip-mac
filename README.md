@@ -17,7 +17,7 @@ without extracting anything first. If you have missed WinRAR since you moved to 
 [![CI](https://github.com/burakgon/openzip-mac/actions/workflows/ci.yml/badge.svg)](https://github.com/burakgon/openzip-mac/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
-[**Download for macOS**](https://github.com/burakgon/openzip-mac/releases/latest/download/OpenZip.dmg) · [Features](#features) · [Formats](#formats) · [Install](#install) · [Keyboard](#keyboard) · [Safety](#safety) · [FAQ](#faq) · [Build it yourself](#build-it-yourself)
+[**Download for macOS**](https://github.com/burakgon/openzip-mac/releases/latest/download/OpenZip.dmg) · [Features](#features) · [Speed](#zip-on-every-core) · [Formats](#formats) · [Install](#install) · [Keyboard](#keyboard) · [Safety](#safety) · [FAQ](#faq) · [Build it yourself](#build-it-yourself)
 
 <br>
 
@@ -97,8 +97,9 @@ with [RARLAB's RAR](#what-about-rar).
 <img src="docs/images/new-archive-light.png" width="520" align="right" alt="The New Archive window: name, location, format, six compression levels and a password">
 
 - **Formats**: ZIP, 7z, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, GZ, BZ2, XZ, WIM, RAR.
-- **ZIP on every core**: each file is compressed in parts of a megabyte at the same time, many
-  times faster than 7-Zip, and photos, videos and archives are recognized and stored as they are.
+- **ZIP on every core**: each file is compressed in parts of a megabyte at the same time,
+  [many times faster than 7-Zip](#zip-on-every-core), and photos, videos and archives are
+  recognized and stored as they are.
 - **Six levels** from Store to Ultra, and behind *More*: method (LZMA2, PPMd, BZip2, Deflate64…),
   dictionary size, solid archives, the number of cores.
 - **AES-256 passwords**, and for 7z and RAR **hidden file names**: without the password the
@@ -120,6 +121,23 @@ with [RARLAB's RAR](#what-about-rar).
 And around that: **Export File List** writes everything in an archive, with sizes, dates and
 checksums, as CSV for a spreadsheet or as text to read. **Benchmark** runs 7-Zip's own test and
 says how fast your Mac packs and unpacks.
+
+### ZIP on every core
+
+Since 1.2, ZIP archives are made, extracted and tested by a helper of OpenZip's own. It cuts every
+file into parts of a megabyte and compresses them all at once, the way pigz and Bun do, so even
+one large file keeps every core busy. In seconds, on a machine with 24 cores, against 7-Zip, which
+did all of this before:
+
+|                               | Making          | Extracting      | Testing         |
+| ----------------------------- | --------------- | --------------- | --------------- |
+| 11,000 small files, 144 MB    | 1.09 → **0.17** | 0.56 → **0.15** | 0.36 → **0.07** |
+| one program of 212 MB         | 11.9 → **0.28** | 0.66 → **0.50** | 0.62 → **0.49** |
+| 256 MB that does not compress | 0.34 → **0.10** | 0.09 → **0.02** | 0.07 → **0.01** |
+
+At Normal an archive comes out about 3% larger than 7-Zip made it. Whatever is out of the
+ordinary still goes to 7-Zip: passwords, volumes, damaged or unusual archives, and the levels
+Maximum and Ultra, whose slower deflate makes smaller archives.
 
 ### Extract carefully
 
