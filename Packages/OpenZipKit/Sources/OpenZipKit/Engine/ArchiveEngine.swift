@@ -9,11 +9,16 @@ public struct Tools: Sendable, Equatable {
     public var rar: URL?
     /// The program 7-Zip puts in front of a 7z archive to make it extract itself.
     public var sfxModule: URL?
+    /// OpenZip's own helper for zip archives, `ozip`: it creates, extracts and tests them
+    /// on every core at once, and leaves to 7-Zip every archive it does not take on.
+    /// Without it 7-Zip does all of that.
+    public var zip: URL?
 
-    public init(sevenZip: URL, rar: URL? = nil, sfxModule: URL? = nil) {
+    public init(sevenZip: URL, rar: URL? = nil, sfxModule: URL? = nil, zip: URL? = nil) {
         self.sevenZip = sevenZip
         self.rar = rar
         self.sfxModule = sfxModule
+        self.zip = zip
     }
 
     /// Where OpenZip keeps the `rar` it downloaded on request.
@@ -62,6 +67,30 @@ public struct ArchiveEngine: Sendable {
 
     func sevenZip(_ arguments: [String], directory: URL? = nil, input: Data? = nil) -> ToolCommand {
         ToolCommand(executable: tools.sevenZip, arguments: arguments, directory: directory, input: input)
+    }
+
+    /// The zip helper, if there is one that runs.
+    var zipHelper: URL? {
+        guard let helper = tools.zip, FileManager.default.isExecutableFile(atPath: helper.path) else { return nil }
+        return helper
+    }
+
+    /// Whether the zip helper came to an end of its own, with one of the codes it shares
+    /// with 7-Zip: done, done with warnings, failed, stopped. Anything else means 7-Zip is to
+    /// do the work: 100 is the helper leaving an archive to it (encrypted, damaged, split, or
+    /// unusual in another way), having written nothing that is to be kept; any other code
+    /// is a crash, which the user should not pay for.
+    static func zipHelperFinished(_ codes: [Int32]) -> Bool {
+        codes.count == 1 && [0, 1, 2, 255].contains(codes[0])
+    }
+
+    /// Whether a file starts the way a zip archive does. Only those go to the zip helper:
+    /// for anything else it would be a process started for nothing.
+    static func startsLikeZip(_ url: URL) -> Bool {
+        guard let handle = try? FileHandle(forReadingFrom: url) else { return false }
+        defer { try? handle.close() }
+        guard let head = try? handle.read(upToCount: 4) else { return false }
+        return head.elementsEqual([0x50, 0x4B, 0x03, 0x04])
     }
 
     /// The password as the tools read it from their standard input. Twice, because a tool

@@ -30,7 +30,30 @@ enum Fixtures {
         return FileManager.default.fileExists(atPath: module.path) ? module : nil
     }()
 
+    /// The zip helper of this package, which `swift test` builds next to the tests, or the
+    /// one OPENZIP_OZIP names.
+    static let zipHelper: URL? = {
+        let files = FileManager.default
+        if let path = ProcessInfo.processInfo.environment["OPENZIP_OZIP"] {
+            return URL(filePath: path)
+        }
+        var candidates = Bundle.allBundles.filter { $0.bundlePath.hasSuffix(".xctest") }.map {
+            $0.bundleURL.deletingLastPathComponent().appending(path: "ozip")
+        }
+        // …/Packages/OpenZipKit/Tests/OpenZipKitTests/Fixtures.swift → the package.
+        var package = URL(filePath: #filePath)
+        for _ in 0..<3 { package.deleteLastPathComponent() }
+        candidates += ["debug", "release"].map { package.appending(path: ".build/\($0)/ozip") }
+        return candidates.first { files.isExecutableFile(atPath: $0.path) }
+    }()
+
+    /// The engine as the app has it: 7-Zip, rar if there is one, and the zip helper.
     static var engine: ArchiveEngine {
+        ArchiveEngine(tools: Tools(sevenZip: sevenZip, rar: rar, sfxModule: sfxModule, zip: zipHelper))
+    }
+
+    /// The engine without the zip helper: 7-Zip does everything, as before there was one.
+    static var sevenZipEngine: ArchiveEngine {
         ArchiveEngine(tools: Tools(sevenZip: sevenZip, rar: rar, sfxModule: sfxModule))
     }
 }

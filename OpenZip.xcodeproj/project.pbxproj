@@ -15,6 +15,7 @@
 		0Z0000000000000000000B06 /* 7-Zip unRAR License.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0Z0000000000000000000F14 /* 7-Zip unRAR License.txt */; };
 		0Z0000000000000000000B07 /* 7-Zip LGPL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0Z0000000000000000000F15 /* 7-Zip LGPL.txt */; };
 		0Z0000000000000000000B08 /* 7z.sfx in Resources */ = {isa = PBXBuildFile; fileRef = 0Z0000000000000000000F16 /* 7z.sfx */; };
+		0Z0000000000000000000B09 /* ozip in Copy Helpers */ = {isa = PBXBuildFile; fileRef = 0Z0000000000000000000F17 /* ozip */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -46,6 +47,7 @@
 			dstSubfolderSpec = 1;
 			files = (
 				0Z0000000000000000000B04 /* 7zz in Copy Helpers */,
+				0Z0000000000000000000B09 /* ozip in Copy Helpers */,
 			);
 			name = "Copy Helpers";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -69,6 +71,7 @@
 		0Z0000000000000000000F14 /* 7-Zip unRAR License.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "7-Zip unRAR License.txt"; sourceTree = "<group>"; };
 		0Z0000000000000000000F15 /* 7-Zip LGPL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "7-Zip LGPL.txt"; sourceTree = "<group>"; };
 		0Z0000000000000000000F16 /* 7z.sfx */ = {isa = PBXFileReference; lastKnownFileType = file; path = 7z.sfx; sourceTree = "<group>"; };
+		0Z0000000000000000000F17 /* ozip */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; path = ozip; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -111,6 +114,7 @@
 				0Z0000000000000000000A02 /* OpenZipFinder */,
 				0Z0000000000000000000103 /* Config */,
 				0Z0000000000000000000104 /* 7zz */,
+				0Z0000000000000000000105 /* ozip */,
 				0Z0000000000000000000102 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -153,6 +157,15 @@
 			path = Vendor/7zz;
 			sourceTree = "<group>";
 		};
+		0Z0000000000000000000105 /* ozip */ = {
+			isa = PBXGroup;
+			children = (
+				0Z0000000000000000000F17 /* ozip */,
+			);
+			name = "ozip (built by scripts/build-ozip.sh)";
+			path = Vendor/ozip;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -161,6 +174,7 @@
 			buildConfigurationList = 0Z0000000000000000000302 /* Build configuration list for PBXNativeTarget "OpenZip" */;
 			buildPhases = (
 				0Z0000000000000000000E00 /* Build 7-Zip */,
+				0Z0000000000000000000E06 /* Build ozip */,
 				0Z0000000000000000000E01 /* Sources */,
 				0Z0000000000000000000E02 /* Frameworks */,
 				0Z0000000000000000000E03 /* Resources */,
@@ -293,6 +307,26 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "# Builds 7zz, which does the reading and writing of archives, from 7-Zip's source.\n# It does nothing once Vendor/7zz holds the version the script names.\n\"$SRCROOT/scripts/build-7zz.sh\"\n";
+		};
+		0Z0000000000000000000E06 /* Build ozip */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build ozip";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/Vendor/ozip/ozip",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Builds ozip, the helper that creates and extracts zip archives on every core, from\n# Packages/OpenZipKit. swift build compiles only what changed since the last time.\n\"$SRCROOT/scripts/build-ozip.sh\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

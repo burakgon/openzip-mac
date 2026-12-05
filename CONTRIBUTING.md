@@ -24,7 +24,9 @@ swift test --package-path Packages/OpenZipKit
 The first build downloads the source of 7-Zip from its
 [own repository](https://github.com/ip7z/7zip) and compiles it into `Vendor/7zz`: that takes
 about half a minute, once. [`scripts/build-7zz.sh`](scripts/build-7zz.sh) does it, and can be run
-by hand before `swift test` on a fresh clone.
+by hand before `swift test` on a fresh clone. The ZIP helper, `ozip`, is part of the package:
+`swift test` builds it next to the tests, and [`scripts/build-ozip.sh`](scripts/build-ozip.sh)
+builds it for the app.
 
 The app is signed ad hoc unless you create `Config/Local.xcconfig` with your own signing identity;
 `Config/Base.xcconfig` explains how. macOS only loads the Finder extension from an app that is
@@ -51,7 +53,8 @@ same way, by [`scripts/screenshots.sh`](scripts/screenshots.sh).
 - `Packages/OpenZipKit` is everything that is not user interface: running 7-Zip and reading what
   it prints, listing, extracting, creating and changing archives, and what a Mac expects around
   that (quarantine, resource forks, where extracted files end up). It has the tests, and they run
-  the real 7-Zip on real archives.
+  the real 7-Zip on real archives. `Sources/ozip` is the ZIP helper, which creates and extracts
+  zip archives on every core and leaves everything unusual to 7-Zip.
 - `OpenZip` is the app: the archive windows, the window that creates archives, the settings.
 - `OpenZipFinder` is the Finder extension. It only tells the app what was chosen.
 

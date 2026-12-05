@@ -50,7 +50,7 @@ with what it extracts onto your disk.
 |               |                                                                                       |
 | ------------- | ------------------------------------------------------------------------------------- |
 | Built with    | Swift 6, SwiftUI and AppKit. No Electron, no web views                                 |
-| Engine        | [7-Zip](https://7-zip.org) 26, compiled from its source and run in a process of its own |
+| Engine        | [7-Zip](https://7-zip.org) 26, compiled from its source and run in a process of its own. For ZIP, a helper of its own that uses every core |
 | Opens         | [more than fifty formats](#formats), with passwords, split volumes, hidden file names  |
 | Creates       | ZIP, 7z, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, WIM, and RAR with RARLAB's RAR                    |
 | Memory        | about 80 MB with an archive open. Compression runs in the helper and gives its memory back |
@@ -97,6 +97,8 @@ with [RARLAB's RAR](#what-about-rar).
 <img src="docs/images/new-archive-light.png" width="520" align="right" alt="The New Archive window: name, location, format, six compression levels and a password">
 
 - **Formats**: ZIP, 7z, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, GZ, BZ2, XZ, WIM, RAR.
+- **ZIP on every core**: each file is compressed in parts of a megabyte at the same time, many
+  times faster than 7-Zip, and photos, videos and archives are recognized and stored as they are.
 - **Six levels** from Store to Ultra, and behind *More*: method (LZMA2, PPMd, BZip2, Deflate64…),
   dictionary size, solid archives, the number of cores.
 - **AES-256 passwords**, and for 7z and RAR **hidden file names**: without the password the
@@ -214,8 +216,13 @@ notarized by Apple, and it updates itself.
 
 An archive is somebody else's data, often from the internet. OpenZip treats it that way.
 
-- **7-Zip runs in a process of its own.** A damaged or hostile archive can at worst crash the
-  helper. It never runs inside the app.
+- **7-Zip runs in a process of its own**, and so does the ZIP helper. A damaged or hostile archive
+  can at worst crash the helper. It never runs inside the app.
+- **The ZIP helper only does what it can do exactly like 7-Zip.** It leaves to 7-Zip whatever is
+  out of the ordinary: names that could climb out of the folder, links that lead elsewhere, two
+  entries for one name, an archive that can be read in two ways, encryption, damaged headers.
+  What it notices only while it extracts, it hands over with everything it wrote removed, and
+  so it does when it crashes.
 - **Downloads stay downloads.** If the archive is in quarantine, so is everything that comes out
   of it: an app extracted from a downloaded ZIP is checked by Gatekeeper like any download.
 - **Nothing escapes the folder you chose.** Entries named `../../something`, absolute paths and
@@ -290,7 +297,7 @@ swift test --package-path Packages/OpenZipKit
 ```
 
 The first build downloads the source of 7-Zip and compiles it, which takes about half a minute,
-once. The app is signed ad hoc by default, so no Apple developer account is needed; see
+once, and builds the ZIP helper with `swift build`. The app is signed ad hoc by default, so no Apple developer account is needed; see
 [CONTRIBUTING.md](CONTRIBUTING.md) for the rest.
 
 ## How it works
@@ -300,25 +307,33 @@ Packages/OpenZipKit     everything that is not user interface, with its tests
   Engine/                 running 7-Zip and RAR, and reading what they print
   Model/                  entries, formats, options, the tree a window shows
   Mac/                    quarantine, resource forks, moving extracted files into place
+  ozip/                   the ZIP helper: compresses and extracts on every core
 OpenZip                 the app
   Browser/                the archive window: list, sidebar, info
   Dialogs/                creating, extracting, passwords, conflicts
   Services/               Finder commands, updates, setting up RAR
 OpenZipFinder           the Finder extension
 scripts/build-7zz.sh    builds 7-Zip from its source
+scripts/build-ozip.sh   builds the ZIP helper
 ```
 
 - **The engine is 7-Zip's console program**, driven through pipes. OpenZipKit reads its listings
   as a stream, a hundred thousand entries in a fraction of a second, and turns its progress and
   its errors into something a window can show.
+- **ZIP has a helper of its own**, `ozip`, in Swift with the system's zlib. It compresses a file
+  in parts of a megabyte on every core, as pigz does: each part starts with the 32 KB before it
+  as its dictionary and ends on a byte boundary, so the parts together are one ordinary deflate
+  stream that any unzip reads. It extracts and tests every file at once. It prints what 7-Zip
+  prints, so the same code follows both, and anything it does not take on it hands back to 7-Zip.
 - **Changing an archive in place** is 7-Zip's update mode. Putting a file into a folder inside the
   archive, which 7-Zip has no command for, is done by building that folder on disk out of APFS
   clones: no data is copied.
 - **The file list is an AppKit table** inside a SwiftUI window, for the things only it can do:
   showing a folder of a hundred thousand files without a pause, and handing files to the Finder
   as promises that are only extracted once they are dropped.
-- **The tests run the real thing**: 7-Zip on real archives, including ones that try to write
-  outside their folder, and RAR where it is installed.
+- **The tests run the real thing**: 7-Zip and the ZIP helper on real archives, including ones
+  that try to write outside their folder, and RAR where it is installed. What the helper writes
+  and extracts is compared with what 7-Zip writes and extracts.
 - **The only dependency is [Sparkle](https://sparkle-project.org)**, for updates.
 
 ## Contributing

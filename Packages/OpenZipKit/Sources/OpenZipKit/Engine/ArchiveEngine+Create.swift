@@ -102,6 +102,10 @@ extension ArchiveEngine {
     // MARK: 7-Zip
 
     func add(_ job: CompressionJob, control: OperationControl?, progress: ProgressHandler?) async throws -> OperationReport {
+        if let helper = zipHelper, let level = Self.zipHelperLevel(for: job),
+           let report = try await addWithZipHelper(job, helper: helper, level: level, control: control, progress: progress) {
+            return report
+        }
         let scratch = try WorkDirectory.makeTemporary()
         defer { scratch.remove() }
         let options = job.options
@@ -139,6 +143,72 @@ extension ArchiveEngine {
             if let update { progress?(update) }
         }
         return try Self.evaluate(codes, output.current, hadPassword: hasPassword, partial: false)
+    }
+
+    /// The deflate level of zlib the zip helper writes a job with, when the job is one for
+    /// the helper: a new zip archive, without a password, in one piece, compressed with
+    /// deflate and no harder than Normal. Maximum and Ultra stay with 7-Zip, whose deflate
+    /// takes many times as long to make an archive a few percent smaller.
+    static func zipHelperLevel(for job: CompressionJob) -> Int? {
+        let options = job.options
+        guard options.format == .zip,
+              job.password?.isEmpty != false,
+              options.method == nil || options.method == "Deflate",
+              (options.volumeSize ?? 0) == 0,
+              // Freshening adds only what is in the archive already: to a new one, nothing.
+              options.updateMode != .freshen,
+              !FileManager.default.fileExists(atPath: job.archive.path)
+        else { return nil }
+        switch options.level {
+        case .store: return 0
+        case .fastest: return 1
+        // About as small as what 7-Zip makes at Fastest and Fast, in a fraction of the time.
+        case .fast: return 4
+        case .normal: return 6
+        case .maximum, .ultra: return nil
+        }
+    }
+
+    /// Creates a zip archive with the zip helper: its files are compressed in parts of a
+    /// megabyte on every core at once. Nil if the helper did not come to an end of its own:
+    /// then 7-Zip makes the archive.
+    private func addWithZipHelper(
+        _ job: CompressionJob, helper: URL, level: Int, control: OperationControl?, progress: ProgressHandler?
+    ) async throws -> OperationReport? {
+        let scratch = try WorkDirectory.makeTemporary()
+        defer { scratch.remove() }
+        let options = job.options
+        // The helper leaves out what the patterns name as it goes, with the same rules:
+        // there is no need to look for it first.
+        let plan = try Self.plan(job.sources, folder: job.folder, options: options, resolveExclusions: false)
+        defer { plan.staging?.remove() }
+        try control?.checkCancellation()
+
+        var arguments = ["a", "-mx=\(level)"]
+        if let threads = options.threads, threads > 0 { arguments.append("-mmt=\(threads)") }
+        if options.storeSymbolicLinks { arguments.append("-snl") }
+        let patterns = (options.excludeMacFiles ? CompressionOptions.macFilePatterns : []) + options.excludePatterns
+        arguments += patterns.filter { !$0.isEmpty }.map { "-xp\($0)" }
+        let list = try Self.writeList(plan.names, in: scratch.url)
+        arguments += ["-i@\(list.path)", "--", job.archive.path]
+
+        let output = LockedBox(OperationOutput())
+        let codes = try await ToolRunner.run(
+            [ToolCommand(executable: helper, arguments: arguments, directory: plan.directory)],
+            control: control
+        ) { _, data in
+            let update: OperationProgress? = output.with { state in
+                guard state.feed(data) else { return nil }
+                return OperationProgress(fraction: state.percent.map { Double($0) / 100 }, currentItem: state.item)
+            }
+            if let update { progress?(update) }
+        }
+        guard Self.zipHelperFinished(codes) else {
+            // What it left of the archive is no archive. There was none before it started.
+            try? FileManager.default.removeItem(at: job.archive)
+            return nil
+        }
+        return try Self.evaluate(codes, output.current, hadPassword: false, partial: false)
     }
 
     private func createCompressedTar(

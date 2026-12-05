@@ -152,7 +152,7 @@ ARCHS=$(lipo -archs "$APP/Contents/MacOS/OpenZip")
 # Everything that runs has to be universal, hardened and signed by the same team:
 # notarization refuses the app otherwise, and an Intel Mac would refuse to start a helper
 # that was only built for Apple silicon.
-for code in "$APP/Contents/MacOS/OpenZip" "$APP/Contents/Helpers/7zz" \
+for code in "$APP/Contents/MacOS/OpenZip" "$APP/Contents/Helpers/7zz" "$APP/Contents/Helpers/ozip" \
             "$APP/Contents/PlugIns/OpenZipFinder.appex/Contents/MacOS/OpenZipFinder"; do
     [[ -f "$code" ]] || fail "$code is missing from the app"
     archs=$(lipo -archs "$code")

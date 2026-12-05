@@ -32,6 +32,9 @@ struct OperationOutput {
     private(set) var item = ""
     private(set) var sawPasswordPrompt = false
     private(set) var fileCount: Int?
+    /// How many AppleDouble files came out of an archive: the zip helper says it, 7-Zip
+    /// does not. With none there is nothing to fold back into the files.
+    private(set) var appleDoubleFiles: Int?
     /// Files that failed, from lines such as "ERROR: CRC Failed : docs/a.txt".
     private(set) var failures: [OperationReport.Failure] = []
     /// What was printed about errors and warnings, and the lines that explain them.
@@ -72,6 +75,7 @@ struct OperationOutput {
 
         if token.contains("Enter password") { sawPasswordPrompt = true }
         if token.hasPrefix("Files: "), let count = Int(token.dropFirst(7)) { fileCount = count }
+        if token.hasPrefix("AppleDouble: "), let count = Int(token.dropFirst(13)) { appleDoubleFiles = count }
 
         let upper = token.uppercased()
         if upper.hasPrefix("ERROR") || upper.hasPrefix("WARNING") || upper.hasPrefix("OPEN ERROR")

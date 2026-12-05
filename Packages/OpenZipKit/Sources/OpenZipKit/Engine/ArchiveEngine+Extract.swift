@@ -93,16 +93,19 @@ extension ArchiveEngine {
         let work = try WorkDirectory.make(near: job.destination)
         defer { work.remove() }
 
-        let report = try await extractRaw(
+        let mark = job.keepQuarantine ? Quarantine.mark(of: job.archive) : nil
+        let extraction = try await extractRaw(
             archive: job.archive,
             compression: job.listing?.info.compression ?? "",
             paths: paths,
             flatten: job.flatten,
             into: work.url,
             password: job.password,
+            quarantine: mark,
             control: control,
             progress: progress
         )
+        let report = extraction.report
         try control?.checkCancellation()
         progress?(OperationProgress(fraction: 1, phase: .finishing))
 
@@ -112,10 +115,13 @@ extension ArchiveEngine {
                 try? files.removeItem(at: Self.location(of: failure.path, in: work.url))
             }
         }
-        if job.restoreMacMetadata {
-            AppleDouble.merge(in: work.url)
+        var merged = 0
+        if job.restoreMacMetadata, extraction.appleDoubleFiles != 0 {
+            merged = AppleDouble.merge(in: work.url)
         }
-        if job.keepQuarantine, let mark = Quarantine.mark(of: job.archive) {
+        // What was folded back in may have brought a quarantine of its own along: the
+        // archive's is put on again, over it.
+        if let mark, !extraction.quarantined || merged > 0 {
             for name in (try? Directory.names(in: work.url)) ?? [] {
                 Quarantine.apply(mark, to: work.url.appending(path: name))
             }
@@ -195,13 +201,55 @@ extension ArchiveEngine {
         }
     }
 
-    /// Runs 7-Zip to extract into a folder, with the paths of the archive.
+    /// What came of extracting into a folder.
+    struct RawExtraction {
+        var report: OperationReport
+        /// Whether everything that came out carries the quarantine already: the zip helper
+        /// puts it on each item as it writes it.
+        var quarantined = false
+        /// How many AppleDouble files came out, when that is known.
+        var appleDoubleFiles: Int?
+    }
+
+    /// Extracts into a folder, with the paths of the archive: a zip archive with the zip
+    /// helper, on every core at once, anything else, and any zip it leaves, with 7-Zip.
     func extractRaw(
         archive: URL, compression: String, paths: [String]?, flatten: Bool, into directory: URL,
-        password: String?, control: OperationControl?, progress: ProgressHandler?
-    ) async throws -> OperationReport {
+        password: String?, quarantine: Data? = nil, control: OperationControl?, progress: ProgressHandler?
+    ) async throws -> RawExtraction {
         let scratch = try WorkDirectory.makeTemporary()
         defer { scratch.remove() }
+
+        if let helper = zipHelper, compression.isEmpty, !flatten, Self.startsLikeZip(archive) {
+            var arguments = ["x", "-o\(directory.path)"]
+            if let paths {
+                let list = try Self.writeList(paths, in: scratch.url, name: "selection.txt")
+                arguments.append("-i@\(list.path)")
+            }
+            if let quarantine {
+                arguments.append("-q" + quarantine.map { String(format: "%02x", $0) }.joined())
+            }
+            arguments += ["--", archive.path]
+            let output = LockedBox(OperationOutput())
+            let codes = try await ToolRunner.run([ToolCommand(executable: helper, arguments: arguments)], control: control) { _, data in
+                let update: OperationProgress? = output.with { state in
+                    guard state.feed(data) else { return nil }
+                    return OperationProgress(fraction: state.percent.map { Double($0) / 100 }, currentItem: state.item)
+                }
+                if let update { progress?(update) }
+            }
+            if Self.zipHelperFinished(codes) {
+                let report = try Self.evaluate(codes, output.current, hadPassword: false, partial: true)
+                // The helper puts the quarantine on each item as it makes it. When it stopped
+                // short, the mark is put on again: cheap, and nothing is left without it.
+                let quarantined = quarantine != nil && codes == [0]
+                return RawExtraction(report: report, quarantined: quarantined, appleDoubleFiles: output.current.appleDoubleFiles)
+            }
+            // One for 7-Zip. What the helper may have begun to write goes first.
+            for name in try Directory.names(in: directory) {
+                try FileManager.default.removeItem(at: directory.appending(path: name))
+            }
+        }
 
         // -spod: the path after -o is a path. Without it 7-Zip replaces every * in it with
         // the name of the archive.
@@ -225,7 +273,7 @@ extension ArchiveEngine {
                 }
                 if let update { progress?(update) }
             }
-            return try Self.evaluate(codes, output.current, hadPassword: password?.isEmpty == false, partial: true)
+            return RawExtraction(report: try Self.evaluate(codes, output.current, hadPassword: password?.isEmpty == false, partial: true))
         }
 
         // A compressed tar: one 7-Zip unpacks the compression and hands the tar to a
@@ -257,7 +305,7 @@ extension ArchiveEngine {
         if codes[0] >= 2, output.current.failures.isEmpty {
             throw Self.classify(Self.diagnosis(unpacking.current.messages), exitCode: codes[0])
         }
-        return try Self.evaluate([codes[1]], output.current, hadPassword: false, partial: true)
+        return RawExtraction(report: try Self.evaluate([codes[1]], output.current, hadPassword: false, partial: true))
     }
 
     /// Extracts one file to a place of its own, for looking at it or opening it in another
@@ -273,14 +321,15 @@ extension ArchiveEngine {
         if let listing {
             paths += AppleDouble.companions(of: paths, in: Set(listing.entries.map(\.path)))
         }
-        let report = try await extractRaw(
+        let mark = Quarantine.mark(of: archive)
+        let extraction = try await extractRaw(
             archive: archive, compression: listing?.info.compression ?? "", paths: isStream ? nil : paths, flatten: false,
-            into: work.url, password: password, control: control, progress: progress
+            into: work.url, password: password, quarantine: mark, control: control, progress: progress
         )
-        if let failure = report.failures.first {
+        if let failure = extraction.report.failures.first {
             throw ArchiveError.damaged("\(failure.reason): \(failure.path)")
         }
-        AppleDouble.merge(in: work.url)
+        let merged = extraction.appleDoubleFiles == 0 ? 0 : AppleDouble.merge(in: work.url)
         var source = Self.location(of: path, in: work.url)
         if isStream, let only = try? Directory.names(in: work.url).first {
             source = work.url.appending(path: only)
@@ -288,7 +337,7 @@ extension ArchiveEngine {
         guard Placer.exists(source) else {
             throw ArchiveError.failed("“\((path as NSString).lastPathComponent)” could not be extracted.")
         }
-        if let mark = Quarantine.mark(of: archive) {
+        if let mark, !extraction.quarantined || merged > 0 {
             Quarantine.apply(mark, to: source)
         }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -304,6 +353,21 @@ extension ArchiveEngine {
         _ archive: URL, password: String? = nil,
         control: OperationControl? = nil, progress: ProgressHandler? = nil
     ) async throws -> OperationReport {
+        // A zip archive is checked by the zip helper, all of its files at once, unless it
+        // is one the helper leaves to 7-Zip.
+        if let helper = zipHelper, Self.startsLikeZip(archive) {
+            let output = LockedBox(OperationOutput())
+            let codes = try await ToolRunner.run([ToolCommand(executable: helper, arguments: ["t", "--", archive.path])], control: control) { _, data in
+                let update: OperationProgress? = output.with { state in
+                    guard state.feed(data) else { return nil }
+                    return OperationProgress(fraction: state.percent.map { Double($0) / 100 }, currentItem: state.item)
+                }
+                if let update { progress?(update) }
+            }
+            if Self.zipHelperFinished(codes) {
+                return try Self.evaluate(codes, output.current, hadPassword: false, partial: true)
+            }
+        }
         let output = LockedBox(OperationOutput())
         let codes = try await ToolRunner.run(
             [sevenZip(["t", "-y", "-bb1", "-bsp1", "-sccUTF-8", "--", archive.path], input: Self.passwordInput(password))],

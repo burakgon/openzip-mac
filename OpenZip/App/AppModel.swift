@@ -56,7 +56,9 @@ final class AppModel {
         }
         // The Windows program that 7-Zip puts in front of an archive to make it extract itself.
         let module = Bundle.main.url(forResource: "7z", withExtension: "sfx")
-        return Tools(sevenZip: sevenZip, rar: rar, sfxModule: module)
+        // OpenZip's own helper for zip archives, which uses every core.
+        let zip = Bundle.main.bundleURL.appending(path: "Contents/Helpers/ozip")
+        return Tools(sevenZip: sevenZip, rar: rar, sfxModule: module, zip: zip)
     }
 
     /// Looks for `rar` again: after it was installed, or pointed to in the settings.
