@@ -2,6 +2,21 @@
 
 Notable changes to OpenZip, newest first. Versions follow [semantic versioning](https://semver.org).
 
+## 1.2.0
+
+ZIP archives are made, extracted and tested on every core at once.
+
+- **ZIP on every core.** OpenZip has a helper of its own for ZIP archives. It cuts every file into parts of a megabyte and compresses them all at the same time, the way pigz and Bun do, so even a single large file uses every core. Extracting and testing take on every file of the archive at once. On a machine with 24 cores, against 7-Zip, which did all of this before:
+
+  | | Creating | Extracting | Testing |
+  | --- | --- | --- | --- |
+  | 11,000 small files, 144 MB | 1.09 s → 0.17 s | 0.56 s → 0.15 s | 0.36 s → 0.07 s |
+  | one program of 212 MB | 11.9 s → 0.28 s | 0.66 s → 0.50 s | 0.62 s → 0.49 s |
+  | 256 MB that does not compress | 0.34 s → 0.10 s | 0.09 s → 0.02 s | 0.07 s → 0.01 s |
+
+- **What does not shrink is not compressed.** Photos, videos and archives inside an archive are recognized from a few samples and stored as they are, instead of costing the full time of compressing them.
+- **The same archives as before.** Names, permissions, times, links and the fields Windows reads are written exactly as 7-Zip writes them, and extracting restores what 7-Zip restores: the tests compare the two. Whatever is out of the ordinary goes to 7-Zip as before: passwords, volumes, damaged or unusual archives, archives that can be read in two ways, and the levels Maximum and Ultra, whose slower deflate makes smaller archives. At Normal an archive comes out about 3% larger than 7-Zip made it.
+
 ## 1.1.0
 
 What WinRAR does and OpenZip did not do yet.
