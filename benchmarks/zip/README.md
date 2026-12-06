@@ -1,7 +1,7 @@
 # ZIP, against the others
 
 The numbers on [the website](https://burakgon.github.io/openzip-mac/#numbers) and in the
-[README](../../README.md#zip-on-every-core) come from here. Run it on your own Mac:
+[README](../../README.md#speed) come from here. Run it on your own Mac:
 
     benchmarks/zip/run.sh FOLDER PROGRAM [HELPERS]
 
