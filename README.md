@@ -98,8 +98,8 @@ with [RARLAB's RAR](#what-about-rar).
 
 - **Formats**: ZIP, 7z, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, GZ, BZ2, XZ, WIM, RAR.
 - **ZIP on every core**: each file is compressed in parts of a megabyte at the same time,
-  [many times faster than 7-Zip](#zip-on-every-core), and photos, videos and archives are
-  recognized and stored as they are.
+  [5.7× faster than macOS and 13× faster than 7-Zip](#zip-on-every-core), and photos,
+  videos and archives are recognized and stored as they are.
 - **Six levels** from Store to Ultra, and behind *More*: method (LZMA2, PPMd, BZip2, Deflate64…),
   dictionary size, solid archives, the number of cores.
 - **AES-256 passwords**, and for 7z and RAR **hidden file names**: without the password the
@@ -124,20 +124,31 @@ says how fast your Mac packs and unpacks.
 
 ### ZIP on every core
 
-Since 1.2, ZIP archives are made, extracted and tested by a helper of OpenZip's own. It cuts every
-file into parts of a megabyte and compresses them all at once, the way pigz and Bun do, so even
-one large file keeps every core busy. In seconds, on a machine with 24 cores, against 7-Zip, which
-did all of this before:
+Since 1.2, ZIP archives are made and extracted by a helper of OpenZip's own. It cuts every file
+into parts of a megabyte and compresses them all at once, the way pigz does, so even one large
+file keeps every core busy. Photos, videos and archives inside an archive are recognized from a
+few samples and stored as they are. On a Mac mini with an Apple M4, against what macOS comes with
+and 7-Zip, each at its own default level:
 
-|                               | Making          | Extracting      | Testing         |
-| ----------------------------- | --------------- | --------------- | --------------- |
-| 11,000 small files, 144 MB    | 1.09 → **0.17** | 0.56 → **0.15** | 0.36 → **0.07** |
-| one program of 212 MB         | 11.9 → **0.28** | 0.66 → **0.50** | 0.62 → **0.49** |
-| 256 MB that does not compress | 0.34 → **0.10** | 0.09 → **0.02** | 0.07 → **0.01** |
+| Seconds | OpenZip 1.2 | ditto (the Finder) | zip, unzip | bsdtar | 7-Zip |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Making: 12,146 small files, 234 MB | **0.814** | 4.70 | 4.67 | 4.69 | 2.21 |
+| Making: one program, 174 MB | **0.605** | 3.59 | 3.72 | 3.59 | 7.88 |
+| Making: what does not compress, 256 MiB | **0.0628** | 3.70 | 4.07 | 3.76 | 0.884 |
+| Extracting: 12,146 small files, 234 MB | **0.483** | 2.09 | 2.21 | 1.30 | 1.54 |
+| Extracting: one program, 174 MB | **0.191** | 0.192 | 0.872 | 0.230 | 0.496 |
+| Extracting: what does not compress, 256 MiB | **0.0468** | 0.0542 | 0.858 | 0.145 | 0.0896 |
 
-At Normal an archive comes out about 3% larger than 7-Zip made it. Whatever is out of the
-ordinary still goes to 7-Zip: passwords, volumes, damaged or unusual archives, and the levels
-Maximum and Ultra, whose slower deflate makes smaller archives.
+5.7× faster than macOS at making a ZIP of 12,146 files, 13× faster than 7-Zip with one
+program of 174 MB, 58× faster than macOS with what does not compress. Against macOS, the
+fastest of its tools counts. One big file comes out as fast as ditto gets it out: a single
+stream has one beginning. ditto is run the way Apple's manual says makes a ZIP "similarly to the
+Finder's Compress". The median of five runs, each checked. [Run it yourself](benchmarks/zip),
+and see [every run](benchmarks/zip/results/mac-mini-m4.json).
+
+OpenZip's ZIPs come out the size of the Finder's, and about 3% larger than 7-Zip's. Whatever
+is out of the ordinary still goes to 7-Zip: passwords, volumes, damaged or unusual archives, and
+the levels Maximum and Ultra, whose slower deflate makes smaller archives.
 
 ### Extract carefully
 

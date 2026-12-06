@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenZip. Open it.</title>
-<meta name="description" content="OpenZip opens ZIP, 7z, RAR and fifty more formats on the Mac as if they were folders, and changes them in place. Free and open source. No rent. No tricks.">
+<meta name="description" content="OpenZip opens ZIP, 7z, RAR and fifty more formats on the Mac as if they were folders, and makes a ZIP 5.7 times faster than macOS. Free and open source. No rent. No tricks.">
 <meta name="theme-color" content="#EEE9DD">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://burakgon.github.io/openzip-mac/">
@@ -16,14 +16,14 @@
 <meta property="og:site_name" content="OpenZip">
 <meta property="og:url" content="https://burakgon.github.io/openzip-mac/">
 <meta property="og:title" content="OpenZip: Open it.">
-<meta property="og:description" content="A program of 212 MB, made into a ZIP. 7-Zip: 11.9 seconds. OpenZip 1.2: 0.28. The archive manager for the Mac. Free. No tricks.">
+<meta property="og:description" content="12,146 files, made into a ZIP on a Mac mini. The Finder: 4.7 seconds. OpenZip: 0.8. 5.7× faster than macOS, 13× faster than 7-Zip. The archive manager for the Mac. Free. No tricks.">
 <meta property="og:image" content="https://burakgon.github.io/openzip-mac/images/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="OPEN IT, in large black letters under one red line. Below: A program of 212 MB, made into a ZIP. 7-Zip: 11.9 seconds. OpenZip 1.2: 0.28.">
+<meta property="og:image:alt" content="5.7×, in large red letters: OpenZip makes a ZIP 5.7 times faster than macOS and 13 times faster than 7-Zip. Below, bars to scale: 12,146 files made into a ZIP, the Finder in 4.7 seconds, OpenZip in 0.8.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OpenZip: Open it.">
-<meta name="twitter:description" content="A program of 212 MB, made into a ZIP. 7-Zip: 11.9 seconds. OpenZip 1.2: 0.28. The archive manager for the Mac. Free. No tricks.">
+<meta name="twitter:description" content="12,146 files, made into a ZIP on a Mac mini. The Finder: 4.7 seconds. OpenZip: 0.8. 5.7× faster than macOS, 13× faster than 7-Zip. The archive manager for the Mac. Free. No tricks.">
 <meta name="twitter:image" content="https://burakgon.github.io/openzip-mac/images/og.png">
 <!--
 
@@ -117,6 +117,15 @@ a { color: inherit; }
 }
 .sink { flex: 1.6 1 0; min-height: calc(var(--gap) * .6); }
 .under { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap); align-items: start; }
+/* The first number on the page. It links to the race it comes from. */
+.kick { margin-bottom: clamp(20px, 2.4vw, 44px); }
+.kick a { display: inline-flex; align-items: flex-end; gap: .8em; text-decoration: none; }
+.kick b { font: 900 clamp(60px, calc(var(--vw) * 6.6), 128px)/.78 var(--D); letter-spacing: -.04em; color: var(--red); white-space: nowrap; }
+.kick .lab { padding-bottom: .15em; line-height: 1.5; }
+/* The × of the display face is a hairline: the sign beside Black numerals is the heavy one of the system. */
+.x { font: 800 .6em/1 var(--S); vertical-align: .35em; margin-left: .04em; letter-spacing: 0; }
+.kick u { text-decoration: none; border-bottom: 2px solid var(--red); }
+.kick a:hover span { color: var(--red); }
 .lede { font-size: var(--lede); line-height: 1.32; max-width: 34em; }
 .lede strong { display: block; margin-bottom: .5em; font: 900 clamp(22px, calc(var(--vw) * 2.3), 44px)/1.05 var(--D); letter-spacing: -.016em; text-wrap: balance; }
 .get { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6em 1.6em; margin-top: clamp(26px, 3vw, 52px); }
@@ -169,28 +178,43 @@ a { color: inherit; }
 
 /* ───────────────────────── THE NUMBERS ────────────────── */
 
-.a-zip { grid-template-columns: minmax(0, 1fr); align-items: start; }
-.a-zip .claim { max-width: 46em; }
-.how { margin-top: 1.4em; max-width: 36em; }
-/* No chart. Two lines, to scale: the grey one is how long it took, the red one how long it takes. */
-.scale { margin: 0; }
-.run + .run { margin-top: clamp(22px, 2.4vw, 40px); }
-.run p { display: flex; align-items: baseline; gap: .9em; margin-bottom: .45em; }
-.run b { font: 900 clamp(26px, calc(var(--vw) * 3), 56px)/1 var(--D); letter-spacing: -.02em; }
-.run i { display: block; height: var(--lw); width: calc(var(--t) / 11.9 * 100%); background: var(--grey); }
-.run.now i { background: var(--red); }
-.scale figcaption { margin-top: 1.4em; opacity: .62; }
+.a-zip { grid-template-columns: minmax(0, 1fr); align-items: start; row-gap: calc(var(--gap) * .9); }
+.a-zip .claim { max-width: 52em; }
+/* The score: four numbers as large as the shouts are wide. */
+.score { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--g); border-top: var(--lw) solid var(--red); padding-top: calc(var(--g) * 1.1); }
+.score li { display: flex; flex-direction: column; gap: .7em; }
+.score b { font: 900 min(var(--vw) * 10.2, var(--vh) * 17)/.8 var(--D); letter-spacing: -.04em; color: var(--red); white-space: nowrap; }
+.score span { max-width: 17em; }
+/* The races: one bar a tool, to scale, the slowest as long as the column allows. */
+.races { display: grid; gap: calc(var(--gap) * .7); }
+.races h3 { margin: 0 0 1.1em; }
+.heat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--g) * 2.2); }
+.race { margin: 0; }
+.race figcaption { display: grid; gap: .3em; padding-bottom: .8em; margin-bottom: .9em; border-bottom: 1px solid; }
+.race figcaption b { font: 900 clamp(20px, calc(var(--vw) * 1.7), 32px)/1.05 var(--D); letter-spacing: -.012em; }
+.race figcaption span { opacity: .62; }
+.race ol { display: grid; gap: .62em; }
+.race li { display: grid; grid-template-columns: 6.6em minmax(0, 1fr); align-items: center; column-gap: .7em; }
+.who { font: 800 clamp(11px, .8vw, 13px)/1.2 var(--S); letter-spacing: .11em; text-transform: uppercase; }
+.track { display: flex; align-items: center; gap: .45em; min-width: 0; }
+.track i { flex: none; display: block; height: clamp(12px, 1.15vw, 22px); min-width: 3px; width: calc(var(--t) / var(--max) * (100% - 4.4em)); background: var(--ink); }
+.track b { font: 900 clamp(17px, calc(var(--vw) * 1.45), 28px)/1 var(--D); letter-spacing: -.01em; white-space: nowrap; }
+.race .us i { background: var(--red); }
+.race .us .who { color: var(--red); }
 .bench { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .bench caption { caption-side: top; text-align: left; padding-bottom: 1.2em; line-height: 1.5; }
 .bench caption span { opacity: .62; }
-.bench th, .bench td { padding: .5em var(--g) .55em 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+.bench th, .bench td { padding: .5em var(--g) .55em 0; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: baseline; }
+.bench th:first-child { text-align: left; }
 .bench thead th { border-bottom: 1px solid; font-weight: 800; }
 .bench tbody th { font-weight: 400; }
 .bench td { white-space: nowrap; }
-.bench .was { color: var(--grey); }
-.bench .to { color: var(--grey); padding: 0 .3em; }
-.bench b { font: 900 clamp(22px, calc(var(--vw) * 2.2), 42px)/1 var(--D); letter-spacing: -.01em; }
-.fine-print { max-width: 46em; opacity: .75; font-size: .9em; }
+.bench td b { color: var(--red); font-weight: 800; }
+.bench .size th, .bench .size td { opacity: .62; }
+.method { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap); align-items: start; }
+.how { max-width: 34em; }
+.fine-print { max-width: 52em; opacity: .75; font-size: .9em; }
+.fine-print code { font: inherit; background: color-mix(in srgb, var(--ink) 8%, transparent); padding: 0 .25em; }
 
 
 /* ───────────────────────── THE FORMATS ────────────────── */
@@ -239,6 +263,12 @@ a { color: inherit; }
   .plate.tall img { margin: 0 auto; }
   .plate.tall .cap { text-align: left; }
   .reg li { grid-template-columns: minmax(0, 1fr); row-gap: .3em; }
+  .method { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1180px), (max-aspect-ratio: 4/5) {
+  .heat { grid-template-columns: minmax(0, 1fr); gap: calc(var(--gap) * .6); max-width: 46em; }
+  .score { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: calc(var(--g) * 2); }
+  .score b { font-size: min(var(--vw) * 17, 128px); }
 }
 @media (max-width: 720px) {
   .bench thead { display: none; }
@@ -274,7 +304,7 @@ html:not(.js) .js-only { display: none; }
   <nav class="bar" aria-label="Primary">
     <a class="brand" href="#top"><i class="mark"></i>OpenZip</a>
     <div class="links">
-      <a href="#numbers">The numbers</a>
+      <a href="#numbers">The race</a>
       <a href="#keep">Download</a>
     </div>
   </nav>
@@ -287,6 +317,7 @@ html:not(.js) .js-only { display: none; }
 
   <div class="under">
     <div>
+      <p class="kick"><a href="#numbers"><b>5.7<span class="x">×</span></b><span class="lab">faster than macOS at making a ZIP.<br>13× faster than 7-Zip. <u>The race</u></span></a></p>
       <p class="lede"><strong>Look inside an archive, take one file out, drop one in. Nothing is unpacked first.</strong> OpenZip opens ZIP, 7z, RAR and fifty more formats as if they were folders. Free and open source. No rent. No tricks.</p>
       <p class="get">
         <a class="dl" href="https://github.com/burakgon/openzip-mac/releases/latest/download/OpenZip.dmg">Download</a>
@@ -303,58 +334,118 @@ html:not(.js) .js-only { display: none; }
 
 <main>
 
-<!-- The numbers come from CHANGELOG.md, 1.2.0. When they change there, they change here,
-     in the two lines drawn to scale (their --t), and in agents.txt. -->
+<!-- The numbers come from benchmarks/zip in the repository, run on a Mac mini on 6 December
+     2026: every run is in benchmarks/zip/results/mac-mini-m4.json. When they change, change
+     the races, the table and the multiples here, the share card, agents.txt and the README. -->
 <section class="act a-zip" id="numbers" aria-labelledby="zip-h">
   <h2 class="shout" id="zip-h">Zip it.</h2>
   <div class="claim">
-    <p class="say">A program of 212 MB, made into a ZIP. 7-Zip took 11.9 seconds. OpenZip 1.2 takes 0.28.</p>
-    <p class="nb">Three percent larger. Forty times sooner.</p>
-    <p class="how">Since 1.2 OpenZip makes, extracts and tests ZIP archives with a helper of its own. It cuts every file into parts of a megabyte and compresses them all at once, the way pigz and Bun do, so even one large file keeps every core busy. Photos, videos and archives inside an archive are recognized from a few samples and stored as they are.</p>
+    <p class="say">12,146 files, made into a ZIP. The Finder takes 4.7 seconds. OpenZip takes 0.8.</p>
+    <p class="nb">Every core at once. Even for one big file.</p>
   </div>
 
-  <figure class="scale">
-    <div class="run" style="--t: 11.9">
-      <p><span class="lab">7-Zip</span> <b>11.9 s</b></p>
-      <i></i>
+  <ul class="score" aria-label="OpenZip 1.2 against the tools macOS comes with, and 7-Zip">
+    <li><b>5.7<span class="x">×</span></b><span class="lab">faster than macOS at making a ZIP of 12,146 files</span></li>
+    <li><b>13<span class="x">×</span></b><span class="lab">faster than 7-Zip at making a ZIP of one program of 174 MB</span></li>
+    <li><b>58<span class="x">×</span></b><span class="lab">faster than macOS with 256 MiB that does not compress</span></li>
+    <li><b>2.6<span class="x">×</span></b><span class="lab">faster than macOS at extracting the 12,146 files</span></li>
+  </ul>
+
+  <div class="races">
+    <div>
+      <h3 class="lab">Made into a ZIP. Seconds, to scale.</h3>
+      <div class="heat">
+        <figure class="race" style="--max: 4.704">
+          <figcaption><b>12,146 small files</b> <span>234 MB, made into a ZIP</span></figcaption>
+          <ol>
+            <li class="us" style="--t: 0.814"><span class="who">OpenZip 1.2</span><span class="track"><i></i><b>0.814 s</b></span></li>
+            <li style="--t: 2.211"><span class="who">7-Zip</span><span class="track"><i></i><b>2.21 s</b></span></li>
+            <li style="--t: 4.672"><span class="who">zip</span><span class="track"><i></i><b>4.67 s</b></span></li>
+            <li style="--t: 4.694"><span class="who">bsdtar</span><span class="track"><i></i><b>4.69 s</b></span></li>
+            <li style="--t: 4.704"><span class="who">The Finder</span><span class="track"><i></i><b>4.70 s</b></span></li>
+          </ol>
+        </figure>
+        <figure class="race" style="--max: 7.878">
+          <figcaption><b>One program</b> <span>174 MB, made into a ZIP</span></figcaption>
+          <ol>
+            <li class="us" style="--t: 0.605"><span class="who">OpenZip 1.2</span><span class="track"><i></i><b>0.605 s</b></span></li>
+            <li style="--t: 3.589"><span class="who">The Finder</span><span class="track"><i></i><b>3.59 s</b></span></li>
+            <li style="--t: 3.595"><span class="who">bsdtar</span><span class="track"><i></i><b>3.59 s</b></span></li>
+            <li style="--t: 3.723"><span class="who">zip</span><span class="track"><i></i><b>3.72 s</b></span></li>
+            <li style="--t: 7.878"><span class="who">7-Zip</span><span class="track"><i></i><b>7.88 s</b></span></li>
+          </ol>
+        </figure>
+        <figure class="race" style="--max: 4.073">
+          <figcaption><b>What does not compress</b> <span>256 MiB, made into a ZIP</span></figcaption>
+          <ol>
+            <li class="us" style="--t: 0.063"><span class="who">OpenZip 1.2</span><span class="track"><i></i><b>0.0628 s</b></span></li>
+            <li style="--t: 0.884"><span class="who">7-Zip</span><span class="track"><i></i><b>0.884 s</b></span></li>
+            <li style="--t: 3.705"><span class="who">The Finder</span><span class="track"><i></i><b>3.70 s</b></span></li>
+            <li style="--t: 3.761"><span class="who">bsdtar</span><span class="track"><i></i><b>3.76 s</b></span></li>
+            <li style="--t: 4.073"><span class="who">zip</span><span class="track"><i></i><b>4.07 s</b></span></li>
+          </ol>
+        </figure>
+      </div>
     </div>
-    <div class="run now" style="--t: .28">
-      <p><span class="lab">OpenZip 1.2</span> <b>0.28 s</b></p>
-      <i></i>
+    <div>
+      <h3 class="lab">Extracted. Seconds, to scale.</h3>
+      <div class="heat">
+        <figure class="race" style="--max: 2.206">
+          <figcaption><b>12,146 small files</b> <span>234 MB, extracted</span></figcaption>
+          <ol>
+            <li class="us" style="--t: 0.483"><span class="who">OpenZip 1.2</span><span class="track"><i></i><b>0.483 s</b></span></li>
+            <li style="--t: 1.297"><span class="who">bsdtar</span><span class="track"><i></i><b>1.30 s</b></span></li>
+            <li style="--t: 1.537"><span class="who">7-Zip</span><span class="track"><i></i><b>1.54 s</b></span></li>
+            <li style="--t: 2.090"><span class="who">ditto</span><span class="track"><i></i><b>2.09 s</b></span></li>
+            <li style="--t: 2.206"><span class="who">unzip</span><span class="track"><i></i><b>2.21 s</b></span></li>
+          </ol>
+        </figure>
+        <figure class="race" style="--max: 0.872">
+          <figcaption><b>One program</b> <span>174 MB, extracted</span></figcaption>
+          <ol>
+            <li class="us" style="--t: 0.191"><span class="who">OpenZip 1.2</span><span class="track"><i></i><b>0.191 s</b></span></li>
+            <li style="--t: 0.192"><span class="who">ditto</span><span class="track"><i></i><b>0.192 s</b></span></li>
+            <li style="--t: 0.230"><span class="who">bsdtar</span><span class="track"><i></i><b>0.230 s</b></span></li>
+            <li style="--t: 0.496"><span class="who">7-Zip</span><span class="track"><i></i><b>0.496 s</b></span></li>
+            <li style="--t: 0.872"><span class="who">unzip</span><span class="track"><i></i><b>0.872 s</b></span></li>
+          </ol>
+        </figure>
+        <figure class="race" style="--max: 0.858">
+          <figcaption><b>What does not compress</b> <span>256 MiB, extracted</span></figcaption>
+          <ol>
+            <li class="us" style="--t: 0.047"><span class="who">OpenZip 1.2</span><span class="track"><i></i><b>0.0468 s</b></span></li>
+            <li style="--t: 0.054"><span class="who">ditto</span><span class="track"><i></i><b>0.0542 s</b></span></li>
+            <li style="--t: 0.090"><span class="who">7-Zip</span><span class="track"><i></i><b>0.0896 s</b></span></li>
+            <li style="--t: 0.145"><span class="who">bsdtar</span><span class="track"><i></i><b>0.145 s</b></span></li>
+            <li style="--t: 0.858"><span class="who">unzip</span><span class="track"><i></i><b>0.858 s</b></span></li>
+          </ol>
+        </figure>
+      </div>
+      <p class="nb">One big file comes out as fast as ditto gets it out, not faster. A single stream has one beginning.</p>
     </div>
-    <figcaption class="lab">To scale.</figcaption>
-  </figure>
+  </div>
 
   <table class="bench">
-    <caption>Seconds, on a machine with 24 cores <span>· before: 7-Zip, which did all of this until 1.2 · after: OpenZip 1.2</span></caption>
-    <thead>
-      <tr><th scope="col"><span class="vh">Archive</span></th><th scope="col">Making</th><th scope="col">Extracting</th><th scope="col">Testing</th></tr>
-    </thead>
+    <caption>Seconds. Shorter is sooner. <span>· Mac mini, Apple M4, 16 GB, macOS 27.2.1 · the median of five runs</span></caption>
+    <thead><tr><th scope="col"><span class="vh">Case</span></th><th scope="col">OpenZip 1.2</th><th scope="col">ditto (the Finder)</th><th scope="col">zip, unzip</th><th scope="col">bsdtar</th><th scope="col">7-Zip</th></tr></thead>
     <tbody>
-      <tr>
-        <th scope="row">11,000 small files, 144 MB</th>
-        <td data-l="Making"><span class="was">1.09</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.17</b></td>
-        <td data-l="Extracting"><span class="was">0.56</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.15</b></td>
-        <td data-l="Testing"><span class="was">0.36</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.07</b></td>
-      </tr>
-      <tr>
-        <th scope="row">One program of 212 MB</th>
-        <td data-l="Making"><span class="was">11.9</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.28</b></td>
-        <td data-l="Extracting"><span class="was">0.66</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.50</b></td>
-        <td data-l="Testing"><span class="was">0.62</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.49</b></td>
-      </tr>
-      <tr>
-        <th scope="row">256 MB that does not compress</th>
-        <td data-l="Making"><span class="was">0.34</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.10</b></td>
-        <td data-l="Extracting"><span class="was">0.09</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.02</b></td>
-        <td data-l="Testing"><span class="was">0.07</span><span class="to" aria-hidden="true">→</span><span class="vh">, now</span><b>0.01</b></td>
-      </tr>
+      <tr><th scope="row">Making: 12,146 small files, 234 MB</th><td data-l="OpenZip 1.2"><b>0.814</b></td><td data-l="ditto (the Finder)">4.70</td><td data-l="zip, unzip">4.67</td><td data-l="bsdtar">4.69</td><td data-l="7-Zip">2.21</td></tr>
+      <tr><th scope="row">Making: one program, 174 MB</th><td data-l="OpenZip 1.2"><b>0.605</b></td><td data-l="ditto (the Finder)">3.59</td><td data-l="zip, unzip">3.72</td><td data-l="bsdtar">3.59</td><td data-l="7-Zip">7.88</td></tr>
+      <tr><th scope="row">Making: what does not compress, 256 MiB</th><td data-l="OpenZip 1.2"><b>0.0628</b></td><td data-l="ditto (the Finder)">3.70</td><td data-l="zip, unzip">4.07</td><td data-l="bsdtar">3.76</td><td data-l="7-Zip">0.884</td></tr>
+      <tr><th scope="row">Extracting: 12,146 small files, 234 MB</th><td data-l="OpenZip 1.2"><b>0.483</b></td><td data-l="ditto (the Finder)">2.09</td><td data-l="zip, unzip">2.21</td><td data-l="bsdtar">1.30</td><td data-l="7-Zip">1.54</td></tr>
+      <tr><th scope="row">Extracting: one program, 174 MB</th><td data-l="OpenZip 1.2"><b>0.191</b></td><td data-l="ditto (the Finder)">0.192</td><td data-l="zip, unzip">0.872</td><td data-l="bsdtar">0.230</td><td data-l="7-Zip">0.496</td></tr>
+      <tr><th scope="row">Extracting: what does not compress, 256 MiB</th><td data-l="OpenZip 1.2"><b>0.0468</b></td><td data-l="ditto (the Finder)">0.0542</td><td data-l="zip, unzip">0.858</td><td data-l="bsdtar">0.145</td><td data-l="7-Zip">0.0896</td></tr>
+      <tr class="size"><th scope="row">Size of the ZIP, MB: 12,146 small files</th><td data-l="OpenZip 1.2">69.9</td><td data-l="ditto (the Finder)">69.7</td><td data-l="zip, unzip">69.9</td><td data-l="bsdtar">70.2</td><td data-l="7-Zip">67.9</td></tr>
+      <tr class="size"><th scope="row">Size of the ZIP, MB: one program</th><td data-l="OpenZip 1.2">61.3</td><td data-l="ditto (the Finder)">61.2</td><td data-l="zip, unzip">61.3</td><td data-l="bsdtar">61.2</td><td data-l="7-Zip">59.7</td></tr>
     </tbody>
   </table>
 
-  <div>
-    <p class="fine-print">At Normal an archive comes out about 3% larger than 7-Zip made it. Whatever is out of the ordinary still goes to 7-Zip: passwords, volumes, damaged or unusual archives, and the levels Maximum and Ultra, whose slower deflate makes smaller archives. The tests compare what the two write and what they extract.</p>
-    <p class="src"><a href="https://github.com/burakgon/openzip-mac/blob/main/CHANGELOG.md#120">Changelog</a><a href="https://github.com/burakgon/openzip-mac/tree/main/Packages/OpenZipKit/Sources/ozip">The helper</a></p>
+  <div class="method">
+    <p class="how">Since 1.2 OpenZip makes and extracts ZIPs with a helper of its own. It cuts every file into parts of a megabyte and compresses them all at once, the way pigz does, so even one large file keeps every core busy. Photos, videos and archives inside an archive are recognized from a few samples and stored as they are, not squeezed for nothing.</p>
+    <div>
+      <p class="fine-print">Measured on 6 December 2026 on a Mac mini with an Apple M4 (4 performance and 6 efficiency cores) and 16 GB, macOS 27.2.1. Each tool at the level it uses when nobody changes it; OpenZip at Normal. Wall-clock seconds of the whole command, the median of five runs after one that warms up. That one is checked: every ZIP tests clean and holds every file, every extraction matches the original byte for byte. All of them extract the same ZIP, the one zip made. “macOS” is the best of ditto, zip, unzip and bsdtar, as macOS ships them; ditto is run the way Apple’s manual says makes a ZIP “similarly to the Finder’s Compress”: <code>ditto -c -k --sequesterRsrc --keepParent</code>. 7-Zip is 26.06. The files: a node_modules folder, Xcode’s swift-frontend, and random bytes. OpenZip’s ZIPs come out the size of the Finder’s, and about 3% larger than 7-Zip’s.</p>
+      <p class="src"><a href="https://github.com/burakgon/openzip-mac/tree/main/benchmarks/zip">Run it yourself</a><a href="https://github.com/burakgon/openzip-mac/blob/main/benchmarks/zip/results/mac-mini-m4.json">Every run</a><a href="https://github.com/burakgon/openzip-mac/tree/main/Packages/OpenZipKit/Sources/ozip">The helper</a></p>
+    </div>
   </div>
 </section>
 

@@ -3,25 +3,33 @@ Welcome. Leave the mouse outside. This is the whole page in plain text.
 
 OPEN IT.
 Look inside an archive, take one file out, drop one in. Nothing is unpacked first.
-OpenZip opens ZIP, 7z, RAR and fifty more formats as if they were folders. An archive manager for the Mac. Free and open source. No rent. No tricks.
+OpenZip opens ZIP, 7z, RAR and fifty more formats as if they were folders. An archive manager for the Mac. It makes a ZIP 5.7x faster than macOS. Free and open source. No rent. No tricks.
 Download: https://github.com/burakgon/openzip-mac/releases/latest/download/OpenZip.dmg
 Source: https://github.com/burakgon/openzip-mac
 macOS 26 or later. Apple silicon and Intel. MIT License.
 
 ZIP IT.
-A program of 212 MB, made into a ZIP. 7-Zip took 11.9 seconds. OpenZip 1.2 takes 0.28.
-Three percent larger. Forty times sooner.
-Since 1.2 OpenZip makes, extracts and tests ZIP archives with a helper of its own. It cuts every file into parts of a megabyte and compresses them all at once, the way pigz and Bun do, so even one large file keeps every core busy. Photos, videos and archives inside an archive are recognized from a few samples and stored as they are.
+12,146 files, made into a ZIP. The Finder takes 4.7 seconds. OpenZip takes 0.8.
+Every core at once. Even for one big file.
 
-Seconds, on a machine with 24 cores. Before: 7-Zip, which did all of this until 1.2. After: OpenZip 1.2.
+5.7x faster than macOS at making a ZIP of 12,146 files.
+13x faster than 7-Zip at making a ZIP of one program of 174 MB.
+58x faster than macOS with 256 MiB that does not compress.
+2.6x faster than macOS at extracting the 12,146 files.
+One big file comes out as fast as ditto gets it out, not faster. A single stream has one beginning.
 
-                                 Making          Extracting      Testing
-11,000 small files, 144 MB       1.09 -> 0.17    0.56 -> 0.15    0.36 -> 0.07
-One program of 212 MB            11.9 -> 0.28    0.66 -> 0.50    0.62 -> 0.49
-256 MB that does not compress    0.34 -> 0.10    0.09 -> 0.02    0.07 -> 0.01
+Seconds                                       OpenZip 1.2  ditto (the Finder)   zip, unzip       bsdtar        7-Zip
+Making: 12,146 small files, 234 MB                  0.814                4.70         4.67         4.69         2.21
+Making: one program, 174 MB                         0.605                3.59         3.72         3.59         7.88
+Making: what does not compress, 256 MiB            0.0628                3.70         4.07         3.76        0.884
+Extracting: 12,146 small files, 234 MB              0.483                2.09         2.21         1.30         1.54
+Extracting: one program, 174 MB                     0.191               0.192        0.872        0.230        0.496
+Extracting: what does not compress, 256 MiB        0.0468              0.0542        0.858        0.145       0.0896
 
-At Normal an archive comes out about 3% larger than 7-Zip made it. Whatever is out of the ordinary still goes to 7-Zip: passwords, volumes, damaged or unusual archives, and the levels Maximum and Ultra, whose slower deflate makes smaller archives. The tests compare what the two write and what they extract.
-Changelog: https://github.com/burakgon/openzip-mac/blob/main/CHANGELOG.md#120
+Mac mini, Apple M4 (4 performance and 6 efficiency cores), 16 GB, macOS 27.2.1, 6 December 2026. Each tool at the level it uses when nobody changes it; OpenZip at Normal. Wall-clock seconds of the whole command, the median of five runs after one that warms up and is checked: every ZIP tests clean and holds every file, every extraction matches the original byte for byte. All extract the same ZIP, the one zip made. "macOS" is the best of ditto, zip, unzip and bsdtar, as macOS ships them. ditto is run the way Apple's manual says makes a ZIP "similarly to the Finder's Compress": ditto -c -k --sequesterRsrc --keepParent. 7-Zip is 26.06. The files: a node_modules folder, Xcode's swift-frontend, and random bytes. OpenZip's ZIPs come out the size of the Finder's, and about 3% larger than 7-Zip's.
+Since 1.2 OpenZip makes and extracts ZIPs with a helper of its own. It cuts every file into parts of a megabyte and compresses them all at once, the way pigz does, so even one large file keeps every core busy. Photos, videos and archives inside an archive are recognized from a few samples and stored as they are, not squeezed for nothing.
+Run it yourself: https://github.com/burakgon/openzip-mac/tree/main/benchmarks/zip
+Every run: https://github.com/burakgon/openzip-mac/blob/main/benchmarks/zip/results/mac-mini-m4.json
 The helper: https://github.com/burakgon/openzip-mac/tree/main/Packages/OpenZipKit/Sources/ozip
 
 MAKE IT.
