@@ -2,6 +2,10 @@
 
 Notable changes to OpenZip, newest first. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- **OpenZip is under the GNU GPL 3.0.** Up to 1.2.0 it was under the MIT License. Anyone may still use it, change it and share it. Whoever shares OpenZip, or a program made from it, now has to share it under the same license, with its source.
+
 ## 1.2.0
 
 ZIP archives are made, extracted and tested on every core at once.

@@ -6,7 +6,7 @@ Look inside an archive, take one file out, drop one in. Nothing is unpacked firs
 OpenZip opens ZIP, 7z, RAR and fifty more formats as if they were folders. An archive manager for the Mac. It makes a ZIP 5.7x faster than macOS. Free and open source. No rent. No tricks.
 Download: https://github.com/burakgon/openzip-mac/releases/latest/download/OpenZip.dmg
 Source: https://github.com/burakgon/openzip-mac
-macOS 26 or later. Apple silicon and Intel. MIT License.
+macOS 26 or later. Apple silicon and Intel. GNU GPL 3.0.
 
 ZIP IT.
 12,146 files, made into a ZIP. The Finder takes 4.7 seconds. OpenZip takes 0.8.
@@ -75,6 +75,6 @@ Releases: https://github.com/burakgon/openzip-mac/releases
 Issues: https://github.com/burakgon/openzip-mac/issues
 Build it yourself: https://github.com/burakgon/openzip-mac#build-it-yourself
 
-Built with 7-Zip and Sparkle. MIT License. Not affiliated with RARLAB, win.rar GmbH or 7-Zip. WinRAR and RAR are trademarks of their owners. From BGN Research: https://bgnresearch.com/
+Built with 7-Zip and Sparkle. GNU GPL 3.0. Not affiliated with RARLAB, win.rar GmbH or 7-Zip. WinRAR and RAR are trademarks of their owners. From BGN Research: https://bgnresearch.com/
 
 For people, with pictures: https://burakgon.github.io/openzip-mac/

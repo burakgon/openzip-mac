@@ -17,7 +17,7 @@ without extracting anything first. If you have missed WinRAR since you moved to 
 [![Apple silicon and Intel](https://img.shields.io/badge/Apple%20silicon%20%2B%20Intel-universal-555)](#install)
 [![Swift 6](https://img.shields.io/badge/Swift%206%20%26%20SwiftUI-native-F05138?logo=swift&logoColor=white)](#how-it-works)
 [![CI](https://github.com/burakgon/openzip-mac/actions/workflows/ci.yml/badge.svg)](https://github.com/burakgon/openzip-mac/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-2ea44f)](LICENSE)
 
 [**Download for macOS**](https://github.com/burakgon/openzip-mac/releases/latest/download/OpenZip.dmg) · [Features](#features) · [Speed](#speed) · [Formats](#formats) · [Install](#install) · [Keyboard](#keyboard) · [Safety](#safety) · [FAQ](#faq) · [Build it yourself](#build-it-yourself)
 
@@ -59,7 +59,7 @@ with what it extracts onto your disk.
 | Memory        | about 80 MB with an archive open. Compression runs in the helper and gives its memory back |
 | CPU at rest   | 0%                                                                                     |
 | Download      | 7 MB                                                                                   |
-| Price         | free, [MIT license](LICENSE)                                                           |
+| Price         | free, [GNU GPL 3.0](LICENSE)                                                           |
 
 ## Speed
 
@@ -387,8 +387,12 @@ For code, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE). OpenZip contains [7-Zip](https://7-zip.org) by Igor Pavlov, under the GNU LGPL with
-the unRAR restriction for its RAR code, and updates with [Sparkle](https://sparkle-project.org).
+[GNU GPL 3.0](LICENSE). Copyright © 2026 Burak Goncu. Anyone may use OpenZip, change it and share
+it. Whoever shares OpenZip, or a program made from it, has to share it under the same license, with
+its source. OpenZip 1.2.0 and earlier were released under the MIT License.
+
+OpenZip contains [7-Zip](https://7-zip.org) by Igor Pavlov, under the GNU LGPL with the unRAR
+restriction for its RAR code, and updates with [Sparkle](https://sparkle-project.org).
 
 OpenZip is an independent project. It is not affiliated with or endorsed by RARLAB, win.rar GmbH
 or 7-Zip. WinRAR and RAR are trademarks of their owners.

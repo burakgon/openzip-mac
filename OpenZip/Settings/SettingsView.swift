@@ -459,7 +459,7 @@ private struct AboutPane: View {
                         Text("Version \(version)")
                             .foregroundStyle(.secondary)
                             .textSelection(.enabled)
-                        Text("Free and open source, under the MIT License.")
+                        Text("Free and open source, under the GNU GPL 3.0.")
                             .font(.callout)
                             .foregroundStyle(.secondary)
                     }
@@ -469,6 +469,8 @@ private struct AboutPane: View {
                     Link("Website", destination: URL(string: "https://burakgon.github.io/openzip-mac/")!)
                     Text("·").foregroundStyle(.tertiary)
                     Link("Source Code", destination: URL(string: "https://github.com/burakgon/openzip-mac")!)
+                    Text("·").foregroundStyle(.tertiary)
+                    Link("License", destination: URL(string: "https://github.com/burakgon/openzip-mac/blob/main/LICENSE")!)
                     Text("·").foregroundStyle(.tertiary)
                     Link("Report a Problem", destination: URL(string: "https://github.com/burakgon/openzip-mac/issues/new/choose")!)
                 }

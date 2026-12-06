@@ -71,6 +71,7 @@ Logic that can be tested belongs in the kit, with a test.
   noticeably more memory, that needs a reason.
 - Run `swift test --package-path Packages/OpenZipKit` before you open a pull request.
 - Interface changes are easiest to review with a before and after screenshot.
+- What you send is published under the [GNU GPL 3.0](LICENSE), like the rest of OpenZip.
 
 ## Releasing
 
