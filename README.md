@@ -389,7 +389,7 @@ For code, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 [GNU GPL 3.0](LICENSE). Copyright © 2026 Burak Goncu. Anyone may use OpenZip, change it and share
 it. Whoever shares OpenZip, or a program made from it, has to share it under the same license, with
-its source. OpenZip 1.2.0 and earlier were released under the MIT License.
+its source.
 
 OpenZip contains [7-Zip](https://7-zip.org) by Igor Pavlov, under the GNU LGPL with the unRAR
 restriction for its RAR code, and updates with [Sparkle](https://sparkle-project.org).
