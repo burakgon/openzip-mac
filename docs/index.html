@@ -88,7 +88,7 @@ a { color: inherit; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* The small capitals of the house. Every label on the page is set in these. */
-.bar, .draw, .meta, .cap, .src, .lab, .bench caption, .bench thead th, .formats dt, .links2, .foot {
+.bar, .draw, .meta, .cap, .src, .lab, .bench caption, .bench thead th, .formats dt, .links2, .foot, .pick button, .vs {
   font: 800 clamp(11px, .8vw, 13px)/1.2 var(--S);
   letter-spacing: .11em; text-transform: uppercase;
 }
@@ -185,22 +185,31 @@ a { color: inherit; }
 .score li { display: flex; flex-direction: column; gap: .7em; }
 .score b { font: 900 min(var(--vw) * 10.2, var(--vh) * 17)/.8 var(--D); letter-spacing: -.04em; color: var(--red); white-space: nowrap; }
 .score span { max-width: 17em; }
-/* The races: one bar a tool, to scale, the slowest as long as the column allows. */
-.races { display: grid; gap: calc(var(--gap) * .7); }
-.races h3 { margin: 0 0 1.1em; }
-.heat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--g) * 2.2); }
+/* The race. The medians, played back in real time: every bar grows at the same speed and
+   stops when its tool was done, the slowest as long as the page allows. Without the script,
+   or for those who asked for less motion, it stands at the finish. */
 .race { margin: 0; }
-.race figcaption { display: grid; gap: .3em; padding-bottom: .8em; margin-bottom: .9em; border-bottom: 1px solid; }
-.race figcaption b { font: 900 clamp(20px, calc(var(--vw) * 1.7), 32px)/1.05 var(--D); letter-spacing: -.012em; }
-.race figcaption span { opacity: .62; }
-.race ol { display: grid; gap: .62em; }
-.race li { display: grid; grid-template-columns: 6.6em minmax(0, 1fr); align-items: center; column-gap: .7em; }
-.who { font: 800 clamp(11px, .8vw, 13px)/1.2 var(--S); letter-spacing: .11em; text-transform: uppercase; }
-.track { display: flex; align-items: center; gap: .45em; min-width: 0; }
-.track i { flex: none; display: block; height: clamp(12px, 1.15vw, 22px); min-width: 3px; width: calc(var(--t) / var(--max) * (100% - 4.4em)); background: var(--ink); }
-.track b { font: 900 clamp(17px, calc(var(--vw) * 1.45), 28px)/1 var(--D); letter-spacing: -.01em; white-space: nowrap; }
-.race .us i { background: var(--red); }
-.race .us .who { color: var(--red); }
+.pick { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1em calc(var(--g) * 2.4); margin-bottom: clamp(22px, 2.6vw, 48px); }
+.pick div { display: flex; flex-wrap: wrap; gap: 1em 1.7em; }
+.pick button { appearance: none; margin: 0; padding: 0 0 .45em; border: 0; border-bottom: 2px solid transparent; background: none; color: inherit; cursor: pointer; opacity: .55; }
+.pick button[aria-pressed="true"] { opacity: 1; border-bottom-color: var(--red); }
+.pick button:hover { opacity: 1; color: var(--red); }
+.pick .again { margin-left: auto; opacity: 1; }
+.pick .again::before { content: '↻\a0'; color: var(--red); }
+.race figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4em 1.2em; padding-bottom: clamp(12px, 1.2vw, 22px); border-bottom: 1px solid; }
+.race figcaption b { font: 900 clamp(24px, calc(var(--vw) * 2.6), 50px)/1.05 var(--D); letter-spacing: -.016em; }
+.race figcaption .lab { opacity: .62; }
+.lanes { --lf: clamp(20px, calc(var(--vw) * 2.4), 46px); margin-bottom: clamp(22px, 2.4vw, 44px); }
+.lanes li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 10.5em; align-items: center; column-gap: var(--g); padding: clamp(10px, 1.05vw, 20px) 0; border-bottom: 1px solid var(--rule); }
+.who { font: 800 clamp(12px, .95vw, 16px)/1.2 var(--S); letter-spacing: .11em; text-transform: uppercase; }
+.lane { display: flex; align-items: center; gap: .4em; min-width: 0; }
+.lane i { flex: none; display: block; height: clamp(26px, 3.3vw, 62px); min-width: 4px; width: calc(min(var(--e, 1000), var(--t)) / var(--max) * (100% - var(--lf) * 3.7)); background: var(--ink); }
+.lane b { font: 900 var(--lf)/1 var(--D); letter-spacing: -.01em; white-space: nowrap; }
+.vs { justify-self: end; text-align: right; white-space: nowrap; transition: opacity .3s; }
+.vs b { margin-right: .2em; font: 900 max(18px, calc(var(--lf) * .78))/1 var(--D); letter-spacing: -.01em; text-transform: none; }
+.lanes .us i { background: var(--red); }
+.lanes .us .who, .lanes .us b { color: var(--red); }
+.ready .lane b, .ready .vs, .running li:not(.done) .vs { opacity: 0; transition: none; }
 .bench { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .bench caption { caption-side: top; text-align: left; padding-bottom: 1.2em; line-height: 1.5; }
 .bench caption span { opacity: .62; }
@@ -266,11 +275,20 @@ a { color: inherit; }
   .method { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 1180px), (max-aspect-ratio: 4/5) {
-  .heat { grid-template-columns: minmax(0, 1fr); gap: calc(var(--gap) * .6); max-width: 46em; }
   .score { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: calc(var(--g) * 2); }
   .score b { font-size: min(var(--vw) * 17, 128px); }
 }
 @media (max-width: 720px) {
+  .lanes li { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who vs" "lane lane"; row-gap: .5em; }
+  .lanes .who { grid-area: who; }
+  .lanes .vs { grid-area: vs; }
+  .lanes .lane { grid-area: lane; }
+  .pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.2em 1em; }
+  .pick div { gap: 1em; }
+  .pick div:first-child { grid-area: 1 / 1; }
+  .pick div + div { grid-area: 2 / 1 / 3 / 3; }
+  .pick .again { grid-area: 1 / 2; }
+  .again span { display: none; }
   .bench thead { display: none; }
   .bench, .bench caption, .bench tbody, .bench tr, .bench th, .bench td { display: block; }
   .bench tr { padding: .9em 0 .7em; border-bottom: 1px solid var(--rule); }
@@ -286,11 +304,14 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+  .again { display: none; }
 }
 @media print {
   .skip, .links, .js-only { display: none !important; }
   .end, .foot { background: none; color: var(--ink); }
   .act { break-inside: avoid; }
+  .lanes { --e: 1000 !important; }
+  .ready .lane b, .ready .vs { opacity: 1 !important; }
 }
 html:not(.js) .js-only { display: none; }
 </style>
@@ -335,14 +356,42 @@ html:not(.js) .js-only { display: none; }
 <main>
 
 <!-- The numbers come from benchmarks/zip in the repository, run on a Mac mini on 6 December
-     2026: every run is in benchmarks/zip/results/mac-mini-m4.json. When they change, change
-     the races, the table and the multiples here, the share card, agents.txt and the README. -->
+     2026: every run is in benchmarks/zip/results/mac-mini-m4.json. The race plays what the
+     table says; its first lanes are written out for those without the script. When the
+     numbers change, change the table, those lanes, the multiples, the share card, agents.txt
+     and the README together. -->
 <section class="act a-zip" id="numbers" aria-labelledby="zip-h">
   <h2 class="shout" id="zip-h">Zip it.</h2>
   <div class="claim">
     <p class="say">12,146 files, made into a ZIP. The Finder takes 4.7 seconds. OpenZip takes 0.8.</p>
     <p class="nb">Every core at once. Even for one big file.</p>
   </div>
+
+  <figure class="race" id="race" aria-labelledby="race-h">
+    <div class="pick js-only">
+      <div role="group" aria-label="What is timed">
+        <button type="button" data-op="make" data-say="made into a ZIP" aria-pressed="true">Made into a ZIP</button>
+        <button type="button" data-op="extract" data-say="extracted" aria-pressed="false">Extracted</button>
+      </div>
+      <div role="group" aria-label="Which files">
+        <button type="button" data-set="small" data-title="12,146 small files" data-size="234 MB" aria-pressed="true">12,146 files</button>
+        <button type="button" data-set="large" data-title="One program" data-size="174 MB" aria-pressed="false">One program</button>
+        <button type="button" data-set="random" data-title="What does not compress" data-size="256 MiB" aria-pressed="false">Does not compress</button>
+      </div>
+      <button type="button" class="again"><span>Run it </span>again</button>
+    </div>
+    <figcaption id="race-h"><b>12,146 small files, made into a ZIP</b> <span class="lab">234 MB · Seconds, to scale</span></figcaption>
+    <ol class="lanes" style="--max: 4.7043">
+      <li class="us" style="--t: 0.8141"><span class="who">OpenZip 1.2</span><span class="lane"><i></i><b>0.814 s</b></span><span class="vs"></span></li>
+      <li style="--t: 2.2112"><span class="who">7-Zip</span><span class="lane"><i></i><b>2.21 s</b></span><span class="vs"><b>2.7<span class="x">×</span></b> slower</span></li>
+      <li style="--t: 4.6720"><span class="who">zip</span><span class="lane"><i></i><b>4.67 s</b></span><span class="vs"><b>5.7<span class="x">×</span></b> slower</span></li>
+      <li style="--t: 4.6937"><span class="who">bsdtar</span><span class="lane"><i></i><b>4.69 s</b></span><span class="vs"><b>5.7<span class="x">×</span></b> slower</span></li>
+      <li style="--t: 4.7043"><span class="who">The Finder</span><span class="lane"><i></i><b>4.70 s</b></span><span class="vs"><b>5.7<span class="x">×</span></b> slower</span></li>
+    </ol>
+    <p class="nb" data-for="make large" hidden>Cut into parts of a megabyte, one big file keeps every core busy.</p>
+    <p class="nb" data-for="make random" hidden>What does not compress is stored as it is, not squeezed for nothing.</p>
+    <p class="nb" data-for="extract large" hidden>One big file comes out as fast as ditto gets it out, not faster. A single stream has one beginning.</p>
+  </figure>
 
   <ul class="score" aria-label="OpenZip 1.2 against the tools macOS comes with, and 7-Zip">
     <li><b>5.7<span class="x">×</span></b><span class="lab">faster than macOS at making a ZIP of 12,146 files</span></li>
@@ -351,97 +400,23 @@ html:not(.js) .js-only { display: none; }
     <li><b>2.6<span class="x">×</span></b><span class="lab">faster than macOS at extracting the 12,146 files</span></li>
   </ul>
 
-  <div class="races">
-    <div>
-      <h3 class="lab">Made into a ZIP. Seconds, to scale.</h3>
-      <div class="heat">
-        <figure class="race" style="--max: 4.704">
-          <figcaption><b>12,146 small files</b> <span>234 MB, made into a ZIP</span></figcaption>
-          <ol>
-            <li class="us" style="--t: 0.814"><span class="who">OpenZip 1.2</span><span class="track"><i></i><b>0.814 s</b></span></li>
-            <li style="--t: 2.211"><span class="who">7-Zip</span><span class="track"><i></i><b>2.21 s</b></span></li>
-            <li style="--t: 4.672"><span class="who">zip</span><span class="track"><i></i><b>4.67 s</b></span></li>
-            <li style="--t: 4.694"><span class="who">bsdtar</span><span class="track"><i></i><b>4.69 s</b></span></li>
-            <li style="--t: 4.704"><span class="who">The Finder</span><span class="track"><i></i><b>4.70 s</b></span></li>
-          </ol>
-        </figure>
-        <figure class="race" style="--max: 7.878">
-          <figcaption><b>One program</b> <span>174 MB, made into a ZIP</span></figcaption>
-          <ol>
-            <li class="us" style="--t: 0.605"><span class="who">OpenZip 1.2</span><span class="track"><i></i><b>0.605 s</b></span></li>
-            <li style="--t: 3.589"><span class="who">The Finder</span><span class="track"><i></i><b>3.59 s</b></span></li>
-            <li style="--t: 3.595"><span class="who">bsdtar</span><span class="track"><i></i><b>3.59 s</b></span></li>
-            <li style="--t: 3.723"><span class="who">zip</span><span class="track"><i></i><b>3.72 s</b></span></li>
-            <li style="--t: 7.878"><span class="who">7-Zip</span><span class="track"><i></i><b>7.88 s</b></span></li>
-          </ol>
-        </figure>
-        <figure class="race" style="--max: 4.073">
-          <figcaption><b>What does not compress</b> <span>256 MiB, made into a ZIP</span></figcaption>
-          <ol>
-            <li class="us" style="--t: 0.063"><span class="who">OpenZip 1.2</span><span class="track"><i></i><b>0.0628 s</b></span></li>
-            <li style="--t: 0.884"><span class="who">7-Zip</span><span class="track"><i></i><b>0.884 s</b></span></li>
-            <li style="--t: 3.705"><span class="who">The Finder</span><span class="track"><i></i><b>3.70 s</b></span></li>
-            <li style="--t: 3.761"><span class="who">bsdtar</span><span class="track"><i></i><b>3.76 s</b></span></li>
-            <li style="--t: 4.073"><span class="who">zip</span><span class="track"><i></i><b>4.07 s</b></span></li>
-          </ol>
-        </figure>
-      </div>
-    </div>
-    <div>
-      <h3 class="lab">Extracted. Seconds, to scale.</h3>
-      <div class="heat">
-        <figure class="race" style="--max: 2.206">
-          <figcaption><b>12,146 small files</b> <span>234 MB, extracted</span></figcaption>
-          <ol>
-            <li class="us" style="--t: 0.483"><span class="who">OpenZip 1.2</span><span class="track"><i></i><b>0.483 s</b></span></li>
-            <li style="--t: 1.297"><span class="who">bsdtar</span><span class="track"><i></i><b>1.30 s</b></span></li>
-            <li style="--t: 1.537"><span class="who">7-Zip</span><span class="track"><i></i><b>1.54 s</b></span></li>
-            <li style="--t: 2.090"><span class="who">ditto</span><span class="track"><i></i><b>2.09 s</b></span></li>
-            <li style="--t: 2.206"><span class="who">unzip</span><span class="track"><i></i><b>2.21 s</b></span></li>
-          </ol>
-        </figure>
-        <figure class="race" style="--max: 0.872">
-          <figcaption><b>One program</b> <span>174 MB, extracted</span></figcaption>
-          <ol>
-            <li class="us" style="--t: 0.191"><span class="who">OpenZip 1.2</span><span class="track"><i></i><b>0.191 s</b></span></li>
-            <li style="--t: 0.192"><span class="who">ditto</span><span class="track"><i></i><b>0.192 s</b></span></li>
-            <li style="--t: 0.230"><span class="who">bsdtar</span><span class="track"><i></i><b>0.230 s</b></span></li>
-            <li style="--t: 0.496"><span class="who">7-Zip</span><span class="track"><i></i><b>0.496 s</b></span></li>
-            <li style="--t: 0.872"><span class="who">unzip</span><span class="track"><i></i><b>0.872 s</b></span></li>
-          </ol>
-        </figure>
-        <figure class="race" style="--max: 0.858">
-          <figcaption><b>What does not compress</b> <span>256 MiB, extracted</span></figcaption>
-          <ol>
-            <li class="us" style="--t: 0.047"><span class="who">OpenZip 1.2</span><span class="track"><i></i><b>0.0468 s</b></span></li>
-            <li style="--t: 0.054"><span class="who">ditto</span><span class="track"><i></i><b>0.0542 s</b></span></li>
-            <li style="--t: 0.090"><span class="who">7-Zip</span><span class="track"><i></i><b>0.0896 s</b></span></li>
-            <li style="--t: 0.145"><span class="who">bsdtar</span><span class="track"><i></i><b>0.145 s</b></span></li>
-            <li style="--t: 0.858"><span class="who">unzip</span><span class="track"><i></i><b>0.858 s</b></span></li>
-          </ol>
-        </figure>
-      </div>
-      <p class="nb">One big file comes out as fast as ditto gets it out, not faster. A single stream has one beginning.</p>
-    </div>
-  </div>
-
   <table class="bench">
     <caption>Seconds. Shorter is sooner. <span>· Mac mini, Apple M4, 16 GB, macOS 27.2.1 · the median of five runs</span></caption>
     <thead><tr><th scope="col"><span class="vh">Case</span></th><th scope="col">OpenZip 1.2</th><th scope="col">ditto (the Finder)</th><th scope="col">zip, unzip</th><th scope="col">bsdtar</th><th scope="col">7-Zip</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Making: 12,146 small files, 234 MB</th><td data-l="OpenZip 1.2"><b>0.814</b></td><td data-l="ditto (the Finder)">4.70</td><td data-l="zip, unzip">4.67</td><td data-l="bsdtar">4.69</td><td data-l="7-Zip">2.21</td></tr>
-      <tr><th scope="row">Making: one program, 174 MB</th><td data-l="OpenZip 1.2"><b>0.605</b></td><td data-l="ditto (the Finder)">3.59</td><td data-l="zip, unzip">3.72</td><td data-l="bsdtar">3.59</td><td data-l="7-Zip">7.88</td></tr>
-      <tr><th scope="row">Making: what does not compress, 256 MiB</th><td data-l="OpenZip 1.2"><b>0.0628</b></td><td data-l="ditto (the Finder)">3.70</td><td data-l="zip, unzip">4.07</td><td data-l="bsdtar">3.76</td><td data-l="7-Zip">0.884</td></tr>
-      <tr><th scope="row">Extracting: 12,146 small files, 234 MB</th><td data-l="OpenZip 1.2"><b>0.483</b></td><td data-l="ditto (the Finder)">2.09</td><td data-l="zip, unzip">2.21</td><td data-l="bsdtar">1.30</td><td data-l="7-Zip">1.54</td></tr>
-      <tr><th scope="row">Extracting: one program, 174 MB</th><td data-l="OpenZip 1.2"><b>0.191</b></td><td data-l="ditto (the Finder)">0.192</td><td data-l="zip, unzip">0.872</td><td data-l="bsdtar">0.230</td><td data-l="7-Zip">0.496</td></tr>
-      <tr><th scope="row">Extracting: what does not compress, 256 MiB</th><td data-l="OpenZip 1.2"><b>0.0468</b></td><td data-l="ditto (the Finder)">0.0542</td><td data-l="zip, unzip">0.858</td><td data-l="bsdtar">0.145</td><td data-l="7-Zip">0.0896</td></tr>
+      <tr data-race="make small"><th scope="row">Making: 12,146 small files, 234 MB</th><td data-l="OpenZip 1.2" data-n="OpenZip 1.2" data-t="0.8141"><b>0.814</b></td><td data-l="ditto (the Finder)" data-n="The Finder" data-t="4.7043">4.70</td><td data-l="zip, unzip" data-n="zip" data-t="4.6720">4.67</td><td data-l="bsdtar" data-n="bsdtar" data-t="4.6937">4.69</td><td data-l="7-Zip" data-n="7-Zip" data-t="2.2112">2.21</td></tr>
+      <tr data-race="make large"><th scope="row">Making: one program, 174 MB</th><td data-l="OpenZip 1.2" data-n="OpenZip 1.2" data-t="0.6051"><b>0.605</b></td><td data-l="ditto (the Finder)" data-n="The Finder" data-t="3.5890">3.59</td><td data-l="zip, unzip" data-n="zip" data-t="3.7229">3.72</td><td data-l="bsdtar" data-n="bsdtar" data-t="3.5946">3.59</td><td data-l="7-Zip" data-n="7-Zip" data-t="7.8785">7.88</td></tr>
+      <tr data-race="make random"><th scope="row">Making: what does not compress, 256 MiB</th><td data-l="OpenZip 1.2" data-n="OpenZip 1.2" data-t="0.0628"><b>0.0628</b></td><td data-l="ditto (the Finder)" data-n="The Finder" data-t="3.7047">3.70</td><td data-l="zip, unzip" data-n="zip" data-t="4.0734">4.07</td><td data-l="bsdtar" data-n="bsdtar" data-t="3.7609">3.76</td><td data-l="7-Zip" data-n="7-Zip" data-t="0.8840">0.884</td></tr>
+      <tr data-race="extract small"><th scope="row">Extracting: 12,146 small files, 234 MB</th><td data-l="OpenZip 1.2" data-n="OpenZip 1.2" data-t="0.4831"><b>0.483</b></td><td data-l="ditto (the Finder)" data-n="ditto" data-t="2.0901">2.09</td><td data-l="zip, unzip" data-n="unzip" data-t="2.2058">2.21</td><td data-l="bsdtar" data-n="bsdtar" data-t="1.2967">1.30</td><td data-l="7-Zip" data-n="7-Zip" data-t="1.5371">1.54</td></tr>
+      <tr data-race="extract large"><th scope="row">Extracting: one program, 174 MB</th><td data-l="OpenZip 1.2" data-n="OpenZip 1.2" data-t="0.1908"><b>0.191</b></td><td data-l="ditto (the Finder)" data-n="ditto" data-t="0.1920">0.192</td><td data-l="zip, unzip" data-n="unzip" data-t="0.8721">0.872</td><td data-l="bsdtar" data-n="bsdtar" data-t="0.2302">0.230</td><td data-l="7-Zip" data-n="7-Zip" data-t="0.4961">0.496</td></tr>
+      <tr data-race="extract random"><th scope="row">Extracting: what does not compress, 256 MiB</th><td data-l="OpenZip 1.2" data-n="OpenZip 1.2" data-t="0.0468"><b>0.0468</b></td><td data-l="ditto (the Finder)" data-n="ditto" data-t="0.0542">0.0542</td><td data-l="zip, unzip" data-n="unzip" data-t="0.8584">0.858</td><td data-l="bsdtar" data-n="bsdtar" data-t="0.1453">0.145</td><td data-l="7-Zip" data-n="7-Zip" data-t="0.0896">0.0896</td></tr>
       <tr class="size"><th scope="row">Size of the ZIP, MB: 12,146 small files</th><td data-l="OpenZip 1.2">69.9</td><td data-l="ditto (the Finder)">69.7</td><td data-l="zip, unzip">69.9</td><td data-l="bsdtar">70.2</td><td data-l="7-Zip">67.9</td></tr>
       <tr class="size"><th scope="row">Size of the ZIP, MB: one program</th><td data-l="OpenZip 1.2">61.3</td><td data-l="ditto (the Finder)">61.2</td><td data-l="zip, unzip">61.3</td><td data-l="bsdtar">61.2</td><td data-l="7-Zip">59.7</td></tr>
     </tbody>
   </table>
 
   <div class="method">
-    <p class="how">Since 1.2 OpenZip makes and extracts ZIPs with a helper of its own. It cuts every file into parts of a megabyte and compresses them all at once, the way pigz does, so even one large file keeps every core busy. Photos, videos and archives inside an archive are recognized from a few samples and stored as they are, not squeezed for nothing.</p>
+    <p class="how">Since 1.2 OpenZip makes and extracts ZIPs with a helper of its own. It cuts every file into parts of a megabyte and compresses them all at once, the way pigz does, so even one large file keeps every core busy. Photos, videos and archives inside an archive are recognized from a few samples and stored as they are, not squeezed for nothing. Extracting one large file cannot be cut up like that: a single stream has one beginning, so it comes out as fast as ditto gets it out, not faster.</p>
     <div>
       <p class="fine-print">Measured on 6 December 2026 on a Mac mini with an Apple M4 (4 performance and 6 efficiency cores) and 16 GB, macOS 27.2.1. Each tool at the level it uses when nobody changes it; OpenZip at Normal. Wall-clock seconds of the whole command, the median of five runs after one that warms up. That one is checked: every ZIP tests clean and holds every file, every extraction matches the original byte for byte. All of them extract the same ZIP, the one zip made. “macOS” is the best of ditto, zip, unzip and bsdtar, as macOS ships them; ditto is run the way Apple’s manual says makes a ZIP “similarly to the Finder’s Compress”: <code>ditto -c -k --sequesterRsrc --keepParent</code>. 7-Zip is 26.06. The files: a node_modules folder, Xcode’s swift-frontend, and random bytes. OpenZip’s ZIPs come out the size of the Finder’s, and about 3% larger than 7-Zip’s.</p>
       <p class="src"><a href="https://github.com/burakgon/openzip-mac/tree/main/benchmarks/zip">Run it yourself</a><a href="https://github.com/burakgon/openzip-mac/blob/main/benchmarks/zip/results/mac-mini-m4.json">Every run</a><a href="https://github.com/burakgon/openzip-mac/tree/main/Packages/OpenZipKit/Sources/ozip">The helper</a></p>
@@ -557,7 +532,7 @@ html:not(.js) .js-only { display: none; }
 </footer>
 
 <script>
-/* The only script on the page. It weighs the page, and it says hello to people who read consoles. */
+/* The only script on the page. It weighs the page, runs the race, and says hello to people who read consoles. */
 (() => {
   'use strict';
 
@@ -580,6 +555,72 @@ html:not(.js) .js-only { display: none; }
     performance.getEntriesByType('navigation').forEach(add);
     new PerformanceObserver((list) => list.getEntries().forEach(add)).observe({ type: 'resource', buffered: true });
   } catch (e) {}
+
+  /* ── The race ───────────────────────────────────────────────────
+     Plays the medians in the table back in real time. One second of the
+     race is one second on the Mac mini: every bar grows at the same speed,
+     and stops when its tool was done. Pick another race, and it runs that. */
+  const race = document.getElementById('race'), table = document.querySelector('.bench');
+  if (race && table) {
+    const lanes = race.querySelector('.lanes'), title = race.querySelector('figcaption b'), note = race.querySelector('figcaption .lab');
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const pick = { op: 'make', set: 'small' };
+    let frame = 0, wait = 0;
+    const down = (r) => (r < 10 ? Math.floor(r * 10 + 1e-9) / 10 : Math.floor(r + 1e-9));
+    const slower = (r) => (r < 1.05 ? 'even' : `<b>${down(r)}<span class="x">×</span></b> slower`);
+    const draw = () => {
+      const row = table.querySelector(`tr[data-race="${pick.op} ${pick.set}"]`);
+      const runs = [...row.querySelectorAll('td[data-t]')].map((td) => ({ name: td.dataset.n, t: +td.dataset.t, shown: td.textContent, us: !!td.querySelector('b') }));
+      runs.sort((a, b) => a.t - b.t);
+      const ours = runs.find((r) => r.us).t;
+      lanes.style.setProperty('--max', Math.max(...runs.map((r) => r.t)));
+      lanes.innerHTML = runs.map((r) => `<li${r.us ? ' class="us"' : ''} style="--t: ${r.t}"><span class="who">${r.name}</span><span class="lane"><i></i><b data-s="${r.shown} s">${r.shown} s</b></span><span class="vs">${r.us ? '' : slower(r.t / ours)}</span></li>`).join('');
+      const op = race.querySelector(`[data-op="${pick.op}"]`), set = race.querySelector(`[data-set="${pick.set}"]`);
+      title.textContent = `${set.dataset.title}, ${op.dataset.say}`;
+      race.querySelectorAll('[data-for]').forEach((p) => { p.hidden = p.dataset.for !== `${pick.op} ${pick.set}`; });
+      race.querySelectorAll('[data-op]').forEach((b) => b.setAttribute('aria-pressed', b === op));
+      race.querySelectorAll('[data-set]').forEach((b) => b.setAttribute('aria-pressed', b === set));
+      note.textContent = `${set.dataset.size} · Seconds, ${still.matches ? 'to scale' : 'in real time'}`;
+    };
+    const run = () => {
+      cancelAnimationFrame(frame);
+      race.classList.remove('ready', 'running');
+      lanes.style.removeProperty('--e');
+      if (still.matches) return;
+      const rows = [...lanes.children].map((li) => ({ li, t: parseFloat(li.style.getPropertyValue('--t')), b: li.querySelector('b') }));
+      rows.forEach((r) => r.li.classList.remove('done'));
+      const end = Math.max(...rows.map((r) => r.t));
+      race.classList.add('running');
+      let start = 0;
+      const tick = (now) => {
+        start = start || now;
+        const e = Math.min((now - start) / 1000, end);
+        lanes.style.setProperty('--e', e);
+        rows.forEach((r) => {
+          if (r.li.classList.contains('done')) return;
+          if (e >= r.t) { r.li.classList.add('done'); r.b.textContent = r.b.dataset.s; }
+          else r.b.textContent = e.toFixed(2) + ' s';
+        });
+        if (e < end) frame = requestAnimationFrame(tick);
+        else { race.classList.remove('running'); lanes.style.removeProperty('--e'); }
+      };
+      frame = requestAnimationFrame(tick);
+    };
+    const go = () => { watch.disconnect(); clearTimeout(wait); draw(); run(); };
+    race.querySelectorAll('[data-op]').forEach((b) => b.addEventListener('click', () => { pick.op = b.dataset.op; go(); }));
+    race.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => { pick.set = b.dataset.set; go(); }));
+    race.querySelector('.again').addEventListener('click', go);
+    /* It waits at the start until it is well inside the window. */
+    const watch = new IntersectionObserver((seen) => {
+      if (seen.some((s) => s.isIntersecting)) { watch.disconnect(); wait = setTimeout(run, 250); }
+    }, { rootMargin: '0px 0px -35% 0px' });
+    draw();
+    if (!still.matches) {
+      race.classList.add('ready');
+      lanes.style.setProperty('--e', 0);
+      watch.observe(lanes);
+    }
+  }
 
   /* ── For those who read consoles ────────────────────────────── */
   addEventListener('load', () => setTimeout(() => console.log(
