@@ -1,3 +1,3 @@
 // The version of the app. scripts/release.sh reads these.
-MARKETING_VERSION = 1.2.0
-CURRENT_PROJECT_VERSION = 4
+MARKETING_VERSION = 1.2.1
+CURRENT_PROJECT_VERSION = 5

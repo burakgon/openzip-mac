@@ -2,9 +2,12 @@
 
 Notable changes to OpenZip, newest first. Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 1.2.1
+
+The same app as 1.2.0, under a new license.
 
 - **OpenZip is now under the GNU GPL 3.0.** Anyone may use it, change it and share it. Whoever shares OpenZip, or a program made from it, has to share it under the same license, with its source.
+- Settings → About links to the license.
 
 ## 1.2.0
 
