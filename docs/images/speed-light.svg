@@ -1,0 +1,41 @@
+<!-- Drawn from benchmarks/zip/results/mac-mini-m4.json. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="248" viewBox="0 0 840 248" role="img" aria-labelledby="t d">
+<title id="t">How fast OpenZip makes a ZIP</title>
+<desc id="d">5.7× faster than macOS: making a zip of 12,146 files, 234 mb, OpenZip 0.814 s, 7-Zip 2.21 s, zip 4.67 s, bsdtar 4.69 s, Finder (ditto) 4.70 s. 13× faster than 7-Zip: making a zip of one program, 174 mb, OpenZip 0.605 s, Finder (ditto) 3.59 s, bsdtar 3.59 s, zip 3.72 s, 7-Zip 7.88 s. Seconds, lower is better. Mac mini with an Apple M4, macOS 27.2, the median of five runs.</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;font-size:14px;fill:#1f2328}.h{font-size:16px;font-weight:600}.s,.v,.f{fill:#59636e}.s{font-size:13px}.f{font-size:12.5px}.v{font-variant-numeric:tabular-nums}.u{font-weight:600}.u.v{fill:#1f2328}</style>
+<text class="h" x="0" y="20">5.7× faster than macOS</text>
+<text class="s" x="0" y="42">Making a ZIP of 12,146 files, 234 MB</text>
+<text class="n u" x="0" y="79">OpenZip</text>
+<path d="M112.0 67.0H146.1A4 4 0 0 1 150.1 71.0V77.0A4 4 0 0 1 146.1 81.0H112.0Z" fill="#4f6ffb"/>
+<text class="v u" x="158.1" y="79">0.814 s</text>
+<text class="n" x="0" y="109">7-Zip</text>
+<path d="M112.0 97.0H211.4A4 4 0 0 1 215.4 101.0V107.0A4 4 0 0 1 211.4 111.0H112.0Z" fill="#d1d9e0"/>
+<text class="v" x="223.4" y="109">2.21 s</text>
+<text class="n" x="0" y="139">zip</text>
+<path d="M112.0 127.0H326.5A4 4 0 0 1 330.5 131.0V137.0A4 4 0 0 1 326.5 141.0H112.0Z" fill="#d1d9e0"/>
+<text class="v" x="338.5" y="139">4.67 s</text>
+<text class="n" x="0" y="169">bsdtar</text>
+<path d="M112.0 157.0H327.5A4 4 0 0 1 331.5 161.0V167.0A4 4 0 0 1 327.5 171.0H112.0Z" fill="#d1d9e0"/>
+<text class="v" x="339.5" y="169">4.69 s</text>
+<text class="n" x="0" y="199">Finder (ditto)</text>
+<path d="M112.0 187.0H328.0A4 4 0 0 1 332.0 191.0V197.0A4 4 0 0 1 328.0 201.0H112.0Z" fill="#d1d9e0"/>
+<text class="v" x="340.0" y="199">4.70 s</text>
+<text class="h" x="444" y="20">13× faster than 7-Zip</text>
+<text class="s" x="444" y="42">Making a ZIP of one program, 174 MB</text>
+<text class="n u" x="444" y="79">OpenZip</text>
+<path d="M556.0 67.0H568.9A4 4 0 0 1 572.9 71.0V77.0A4 4 0 0 1 568.9 81.0H556.0Z" fill="#4f6ffb"/>
+<text class="v u" x="580.9" y="79">0.605 s</text>
+<text class="n" x="444" y="109">Finder (ditto)</text>
+<path d="M556.0 97.0H652.2A4 4 0 0 1 656.2 101.0V107.0A4 4 0 0 1 652.2 111.0H556.0Z" fill="#d1d9e0"/>
+<text class="v" x="664.2" y="109">3.59 s</text>
+<text class="n" x="444" y="139">bsdtar</text>
+<path d="M556.0 127.0H652.4A4 4 0 0 1 656.4 131.0V137.0A4 4 0 0 1 652.4 141.0H556.0Z" fill="#d1d9e0"/>
+<text class="v" x="664.4" y="139">3.59 s</text>
+<text class="n" x="444" y="169">zip</text>
+<path d="M556.0 157.0H656.0A4 4 0 0 1 660.0 161.0V167.0A4 4 0 0 1 656.0 171.0H556.0Z" fill="#d1d9e0"/>
+<text class="v" x="668.0" y="169">3.72 s</text>
+<text class="n" x="444" y="199">7-Zip</text>
+<path d="M556.0 187.0H772.0A4 4 0 0 1 776.0 191.0V197.0A4 4 0 0 1 772.0 201.0H556.0Z" fill="#d1d9e0"/>
+<text class="v" x="784.0" y="199">7.88 s</text>
+<text class="f" x="0" y="240">Seconds, lower is better. Mac mini with an Apple M4, macOS 27.2, the median of five runs.</text>
+</svg>

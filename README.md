@@ -10,7 +10,7 @@ Open an archive like a folder. Look inside, pull a file out, drop a file in, ren
 without extracting anything first. If you have missed WinRAR since you moved to a Mac, this is it.<br>
 **Native Swift on Liquid Glass. ZIP, 7z, RAR, TAR and fifty more. No account, no analytics. Free and open source.**
 
-### [5.7× faster than macOS at making a ZIP. 13× faster than 7-Zip.](#speed)
+It makes a ZIP [5.7× faster than macOS](#speed), and 13× faster than 7-Zip.
 
 [![Latest release](https://img.shields.io/github/v/release/burakgon/openzip-mac?label=download&color=3d6bff)](https://github.com/burakgon/openzip-mac/releases/latest)
 [![macOS 26+](https://img.shields.io/badge/macOS-26%2B-000?logo=apple&logoColor=white)](#install)
@@ -52,7 +52,7 @@ with what it extracts onto your disk.
 |               |                                                                                       |
 | ------------- | ------------------------------------------------------------------------------------- |
 | Built with    | Swift 6, SwiftUI and AppKit. No Electron, no web views                                 |
-| Speed         | a ZIP made 5.7× faster than macOS makes it, and 13× faster than 7-Zip: [the race](#speed) |
+| Speed         | makes a ZIP 5.7× faster than macOS, and 13× faster than 7-Zip: [the numbers](#speed)    |
 | Engine        | [7-Zip](https://7-zip.org) 26, compiled from its source and run in a process of its own. For ZIP, a helper of its own that uses every core |
 | Opens         | [more than fifty formats](#formats), with passwords, split volumes, hidden file names  |
 | Creates       | ZIP, 7z, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, WIM, and RAR with RARLAB's RAR                    |
@@ -64,8 +64,8 @@ with what it extracts onto your disk.
 ## Speed
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/zip-race-files-dark.svg">
-  <img src="docs/images/zip-race-files-light.svg" width="920" alt="5.7 times faster than macOS at making a ZIP of 12,146 files. A race in real time, on a Mac mini with an Apple M4: OpenZip 1.2 is done in 0.814 seconds. 7-Zip takes 2.21, zip 4.67, bsdtar 4.69 and the Finder 4.70.">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/speed-dark.svg">
+  <img src="docs/images/speed-light.svg" width="840" alt="Two bar charts of the seconds it takes to make a ZIP on a Mac mini with an Apple M4. 12,146 files, 234 MB: OpenZip 0.814, 7-Zip 2.21, zip 4.67, bsdtar 4.69, the Finder (ditto) 4.70, so OpenZip is 5.7 times faster than macOS. One program, 174 MB: OpenZip 0.605, the Finder (ditto) 3.59, bsdtar 3.59, zip 3.72, 7-Zip 7.88, so OpenZip is 13 times faster than 7-Zip.">
 </picture>
 
 Since 1.2, ZIP archives are made and extracted by a helper of OpenZip's own. It cuts every file
@@ -73,13 +73,8 @@ into parts of a megabyte and compresses them all at once, the way pigz does, so 
 file keeps every core busy. Photos, videos and archives inside an archive are recognized from a
 few samples and stored as they are.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/zip-race-program-dark.svg">
-  <img src="docs/images/zip-race-program-light.svg" width="920" alt="13 times faster than 7-Zip at making a ZIP of one program of 174 MB. OpenZip 1.2 is done in 0.605 seconds. The Finder takes 3.59, bsdtar 3.59, zip 3.72 and 7-Zip 7.88.">
-</picture>
-
-Every race, on the same Mac mini, against what macOS comes with and 7-Zip, each at its own
-default level. Seconds; shorter is sooner:
+Every result, on the same Mac mini, against what macOS comes with and 7-Zip, each at its own
+default level. Seconds; lower is better:
 
 | Seconds | OpenZip 1.2 | ditto (the Finder) | zip, unzip | bsdtar | 7-Zip |
 | --- | ---: | ---: | ---: | ---: | ---: |

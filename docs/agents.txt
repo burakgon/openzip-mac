@@ -1,80 +1,87 @@
-OPENZIP
-Welcome. Leave the mouse outside. This is the whole page in plain text.
+# OpenZip
 
-OPEN IT.
-Look inside an archive, take one file out, drop one in. Nothing is unpacked first.
-OpenZip opens ZIP, 7z, RAR and fifty more formats as if they were folders. An archive manager for the Mac. It makes a ZIP 5.7x faster than macOS. Free and open source. No rent. No tricks.
+The archive manager the Mac was missing. OpenZip opens ZIP, 7z, RAR and fifty more formats like folders, and makes a ZIP 5.7x faster than macOS. Free and open source.
+
 Download: https://github.com/burakgon/openzip-mac/releases/latest/download/OpenZip.dmg
 Source: https://github.com/burakgon/openzip-mac
-macOS 26 or later. Apple silicon and Intel. GNU GPL 3.0.
+Requires macOS 26 or later, on Apple silicon or Intel. License: GNU GPL 3.0.
+This is the website as plain text. With pictures: https://burakgon.github.io/openzip-mac/
 
-ZIP IT.
-12,146 files, made into a ZIP. The Finder takes 4.7 seconds. OpenZip takes 0.8.
-Every core at once. Even for one big file.
 
-5.7x faster than macOS at making a ZIP of 12,146 files.
-13x faster than 7-Zip at making a ZIP of one program of 174 MB.
-58x faster than macOS with 256 MiB that does not compress.
-2.6x faster than macOS at extracting the 12,146 files.
-One big file comes out as fast as ditto gets it out, not faster. A single stream has one beginning.
+## Open an archive like a folder
 
-Seconds                                       OpenZip 1.2  ditto (the Finder)   zip, unzip       bsdtar        7-Zip
-Making: 12,146 small files, 234 MB                  0.814                4.70         4.67         4.69         2.21
-Making: one program, 174 MB                         0.605                3.59         3.72         3.59         7.88
-Making: what does not compress, 256 MiB            0.0628                3.70         4.07         3.76        0.884
-Extracting: 12,146 small files, 234 MB              0.483                2.09         2.21         1.30         1.54
-Extracting: one program, 174 MB                     0.191               0.192        0.872        0.230        0.496
-Extracting: what does not compress, 256 MiB        0.0468              0.0542        0.858        0.145       0.0896
+See what is inside a ZIP, 7z, RAR or fifty more formats, in a window with a sidebar and columns you can sort and search. Nothing is unpacked first.
 
-Mac mini, Apple M4 (4 performance and 6 efficiency cores), 16 GB, macOS 27.2.1, 6 December 2026. Each tool at the level it uses when nobody changes it; OpenZip at Normal. Wall-clock seconds of the whole command, the median of five runs after one that warms up and is checked: every ZIP tests clean and holds every file, every extraction matches the original byte for byte. All extract the same ZIP, the one zip made. "macOS" is the best of ditto, zip, unzip and bsdtar, as macOS ships them. ditto is run the way Apple's manual says makes a ZIP "similarly to the Finder's Compress": ditto -c -k --sequesterRsrc --keepParent. 7-Zip is 26.06. The files: a node_modules folder, Xcode's swift-frontend, and random bytes. OpenZip's ZIPs come out the size of the Finder's, and about 3% larger than 7-Zip's.
-Since 1.2 OpenZip makes and extracts ZIPs with a helper of its own. It cuts every file into parts of a megabyte and compresses them all at once, the way pigz does, so even one large file keeps every core busy. Photos, videos and archives inside an archive are recognized from a few samples and stored as they are, not squeezed for nothing.
+- Take one file out: drag a file out of a 20 GB backup, or copy it with Command-C. Only that file is extracted.
+- Change it in place: drop files in to add them. Rename and delete inside the archive.
+- Look before you extract: Space opens Quick Look. The inspector shows sizes, CRC32 and the archive's SHA-256.
+
+
+## 5.7x faster than macOS at making a ZIP
+
+OpenZip makes ZIPs with a helper of its own. It cuts every file into parts of a megabyte and compresses them on every core at once, so even one large file keeps the whole Mac busy. Photos, videos and archives inside are stored as they are, instead of being compressed again.
+
+- 5.7x faster than macOS at making a ZIP of 12,146 files.
+- 13x faster than 7-Zip at making a ZIP of one program.
+- 58x faster than macOS with what does not compress.
+- 2.6x faster than macOS at extracting the 12,146 files.
+- One large file extracts as fast as with ditto, not faster: a single compressed stream has to be read from its beginning.
+
+Seconds, lower is better                            OpenZip  Finder (ditto)      zip, unzip          bsdtar           7-Zip
+Making: 12,146 files, 234 MB                          0.814            4.70            4.67            4.69            2.21
+Making: one program, 174 MB                           0.605            3.59            3.72            3.59            7.88
+Making: what does not compress, 256 MiB              0.0628            3.70            4.07            3.76           0.884
+Extracting: 12,146 files, 234 MB                      0.483            2.09            2.21            1.30            1.54
+Extracting: one program, 174 MB                       0.191           0.192           0.872           0.230           0.496
+Extracting: what does not compress, 256 MiB          0.0468          0.0542           0.858           0.145          0.0896
+Size of the ZIP in MB: 12,146 files                    69.9            69.7            69.9            70.2            67.9
+Size of the ZIP in MB: one program                     61.3            61.2            61.3            61.2            59.7
+
+Measured on 6 December 2026 on a Mac mini with an Apple M4 (4 performance and 6 efficiency cores) and 16 GB of memory, macOS 27.2.1. Every tool at its default level; OpenZip at Normal. Wall-clock seconds for the whole command, the median of five runs after one to warm up, and every result checked: each ZIP tests clean and holds every file, each extraction matches the original byte for byte. Every tool extracts the same ZIP, made by zip. "macOS" is the fastest of ditto, zip, unzip and bsdtar, as macOS ships them. ditto is run the way Apple's manual says makes a ZIP like the Finder's Compress: ditto -c -k --sequesterRsrc --keepParent. 7-Zip is 26.06. The files are a node_modules folder, Xcode's swift-frontend and random bytes. OpenZip's ZIPs come out the size of the Finder's, and about 3% larger than 7-Zip's.
+
 Run it yourself: https://github.com/burakgon/openzip-mac/tree/main/benchmarks/zip
 Every run: https://github.com/burakgon/openzip-mac/blob/main/benchmarks/zip/results/mac-mini-m4.json
-The helper: https://github.com/burakgon/openzip-mac/tree/main/Packages/OpenZipKit/Sources/ozip
 
-MAKE IT.
-ZIP, 7z, TAR or RAR. Six levels from Store to Ultra. Volumes of any size. A 7z that opens itself on any Windows PC.
-No .DS_Store. No __MACOSX. Windows will never know.
-- Method, dictionary, solid blocks and the number of cores, behind More.
+
+## Make archives with every option
+
+ZIP, 7z, TAR or RAR. Six levels from Store to Ultra, volumes of any size, and a 7z that extracts itself on Windows.
+
+- Leaves out .DS_Store and __MACOSX, so nothing only a Mac needs ends up in the archive.
+- Method, dictionary, solid blocks and threads are under More.
 - One archive per item, a test when it is done, the originals to the Trash.
-- Any archive converts into any format OpenZip makes.
-- RAR is written by RARLAB's own RAR: shareware, downloaded from rarlab.com when you ask.
+- Converts any archive into any format OpenZip makes.
+- RAR archives are made by RARLAB's own RAR, which is shareware. OpenZip downloads it from rarlab.com when you ask.
 
-UNPACK IT.
-Extract Here never leaves a hundred loose files in Downloads. One item comes out as it is. Many get a folder.
-It asks before it replaces anything. Once, or for every file.
-- Drag one file out of a 20 GB backup, or copy it with Command-C. Only that file is extracted.
-- Files appear when the extraction is complete, not before.
-- What came from the internet stays marked as such, so Gatekeeper still checks it.
-- Before anything comes out: sizes, CRC32, the SHA-256 of the archive, a test of every file.
-- Extract Here and Compress to ZIP in the Finder's own menu, once you switch them on.
 
-LOCK IT.
-AES-256 for ZIP, 7z and RAR. In 7z and RAR the names can be hidden too.
-One switch more, and without the password there is nothing to see. Not one name.
-- Passwords go to your keychain only if you say so, where you type them.
-- OpenZip tries the ones it remembers before it asks.
-- A password never appears on a command line, where other programs could read it. It goes to 7-Zip through a pipe.
+## Extract without the mess
 
-NAME IT.
-If it is an archive, it opens. With its passwords, its volumes and its hidden names.
-Opened, made and changed in place: ZIP, 7z, RAR, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, GZ, BZ2, XZ, WIM.
-Opened: ZIPX, Zstandard, LZMA, Z, CAB, ARJ, LZH, CPIO, XAR, ISO, UDF, DMG, VHD, VHDX, VMDK, VDI, QCOW2, APFS, HFS+, NTFS, FAT, ext4, SquashFS, PKG, RPM, DEB, JAR, APK, IPA, MSI, NSIS, CHM, .001, .part1.rar.
+Extract Here never leaves a hundred loose files in Downloads. One item comes out as it is, several get a folder. OpenZip asks before it replaces anything, once or for every file.
 
-KEEP IT.
-OpenZip is free and open source. No account. No analytics. No trial. No rent. No tricks.
-On its own it asks the internet one question: is there an update? You can tell it not to.
-- The engine runs in a process of its own. A hostile archive can crash it, never the app.
-- Every file stays inside the folder you chose, ../../ and links that point outside included.
-- The ZIP helper steps aside when it is not sure of an archive, and 7-Zip does the work.
-- 7-Zip is built from its own source, checked by SHA-256.
-- Every update is signed with the project's own key, and the app is notarized by Apple.
+- Files appear when the extraction is complete, not halfway.
+- Files from the internet stay marked as such, so Gatekeeper still checks them.
+- Extract Here and Compress to ZIP are in the Finder's own menu, once you turn the extension on.
+
+
+## Careful with your files
+
+- Passwords: AES-256 for ZIP, 7z and RAR, and in 7z and RAR the file names can be hidden too. A password is kept in your keychain only if you ask, and never put on a command line where other programs could read it.
+- Privacy: no account and no analytics. The only thing OpenZip asks the internet is whether there is an update, and you can turn that off.
+- Safety: archives are read in a process of their own, so a damaged or hostile one cannot take the app down. Every file stays inside the folder you chose, whatever its name or its links say. Updates are signed, and the app is notarized by Apple.
+
+
+## ZIP, 7z, RAR and fifty more
+
+Opens, makes and changes: ZIP, 7z, RAR, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, GZ, BZ2, XZ and WIM.
+Opens: ZIPX, Zstandard, LZMA, Z, CAB, ARJ, LZH, CPIO, XAR, ISO, UDF, DMG, VHD, VHDX, VMDK, VDI, QCOW2, APFS, HFS+, NTFS, FAT, ext4, SquashFS, PKG, RPM, DEB, JAR, APK, IPA, MSI, NSIS and CHM, and archives split into volumes, from .001 to .part1.rar.
+
+
+## Get OpenZip
+
+Free and open source. For macOS 26 or later, on Apple silicon and Intel. Drag it to Applications, and it keeps itself up to date.
+
 Download: https://github.com/burakgon/openzip-mac/releases/latest/download/OpenZip.dmg
-Drag it to Applications. That is the installer.
 Releases: https://github.com/burakgon/openzip-mac/releases
-Issues: https://github.com/burakgon/openzip-mac/issues
-Build it yourself: https://github.com/burakgon/openzip-mac#build-it-yourself
+Report a problem: https://github.com/burakgon/openzip-mac/issues/new/choose
 
-Built with 7-Zip and Sparkle. GNU GPL 3.0. Not affiliated with RARLAB, win.rar GmbH or 7-Zip. WinRAR and RAR are trademarks of their owners. From BGN Research: https://bgnresearch.com/
-
-For people, with pictures: https://burakgon.github.io/openzip-mac/
+(c) 2026 Burak Goncu. OpenZip is free software under the GNU GPL 3.0. Built with 7-Zip and Sparkle. Not affiliated with RARLAB, win.rar GmbH or 7-Zip. WinRAR and RAR are trademarks of their owners. A BGN Research project: https://bgnresearch.com/
